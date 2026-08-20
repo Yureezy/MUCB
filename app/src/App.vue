@@ -7,6 +7,7 @@ import { whoami } from './composables/useProfile'
 import AuthModal from './components/AuthModal.vue'
 import HomePanel from './components/HomePanel.vue'
 import MonProfilPanel from './components/MonProfilPanel.vue'
+import DebutPanel from './components/DebutPanel.vue'
 import ForceVitessePanel from './components/ForceVitessePanel.vue'
 import PlanPanel from './components/PlanPanel.vue'
 import SeancePanel from './components/SeancePanel.vue'
@@ -16,6 +17,12 @@ import AppuisPanel from './components/AppuisPanel.vue'
 import CorpsPanel from './components/CorpsPanel.vue'
 import GenouPanel from './components/GenouPanel.vue'
 import TestsPanel from './components/TestsPanel.vue'
+import TirPanel from './components/TirPanel.vue'
+import DribblePanel from './components/DribblePanel.vue'
+import PassePanel from './components/PassePanel.vue'
+import EcransPanel from './components/EcransPanel.vue'
+import DefensePanel from './components/DefensePanel.vue'
+import RebondPanel from './components/RebondPanel.vue'
 import SettingsPanel from './components/SettingsPanel.vue'
 import StubPanel from './components/StubPanel.vue'
 
@@ -173,6 +180,13 @@ provide('goto', goto)
       <CorpsPanel v-else-if="currentTab === 'corps'" />
       <GenouPanel v-else-if="currentTab === 'genou'" />
       <TestsPanel v-else-if="currentTab === 'tests'" />
+      <TirPanel v-else-if="currentTab === 'tir'" />
+      <DribblePanel v-else-if="currentTab === 'dribble'" />
+      <PassePanel v-else-if="currentTab === 'passe'" />
+      <EcransPanel v-else-if="currentTab === 'ecrans'" />
+      <DefensePanel v-else-if="currentTab === 'defense'" />
+      <RebondPanel v-else-if="currentTab === 'rebond'" />
+      <DebutPanel v-else-if="currentTab === 'debut'" />
       <SettingsPanel v-else-if="currentTab === 'parametres'" />
       <StubPanel v-else :title="currentLabel" />
     </section>
