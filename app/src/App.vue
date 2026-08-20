@@ -8,6 +8,9 @@ import AuthModal from './components/AuthModal.vue'
 import HomePanel from './components/HomePanel.vue'
 import MonProfilPanel from './components/MonProfilPanel.vue'
 import ForceVitessePanel from './components/ForceVitessePanel.vue'
+import PlanPanel from './components/PlanPanel.vue'
+import SeancePanel from './components/SeancePanel.vue'
+import GestesPanel from './components/GestesPanel.vue'
 import SettingsPanel from './components/SettingsPanel.vue'
 import StubPanel from './components/StubPanel.vue'
 
@@ -157,6 +160,9 @@ provide('goto', goto)
       <HomePanel v-if="currentTab === 'home'" />
       <MonProfilPanel v-else-if="currentTab === 'moi'" />
       <ForceVitessePanel v-else-if="currentTab === 'profil'" />
+      <PlanPanel v-else-if="currentTab === 'plan'" />
+      <SeancePanel v-else-if="currentTab === 'seance'" />
+      <GestesPanel v-else-if="currentTab === 'gestes'" />
       <SettingsPanel v-else-if="currentTab === 'parametres'" />
       <StubPanel v-else :title="currentLabel" />
     </section>
