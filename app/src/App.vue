@@ -13,6 +13,9 @@ import SeancePanel from './components/SeancePanel.vue'
 import GestesPanel from './components/GestesPanel.vue'
 import ChronoPanel from './components/ChronoPanel.vue'
 import AppuisPanel from './components/AppuisPanel.vue'
+import CorpsPanel from './components/CorpsPanel.vue'
+import GenouPanel from './components/GenouPanel.vue'
+import TestsPanel from './components/TestsPanel.vue'
 import SettingsPanel from './components/SettingsPanel.vue'
 import StubPanel from './components/StubPanel.vue'
 
@@ -167,6 +170,9 @@ provide('goto', goto)
       <GestesPanel v-else-if="currentTab === 'gestes'" />
       <ChronoPanel v-else-if="currentTab === 'chrono'" />
       <AppuisPanel v-else-if="currentTab === 'appuis'" />
+      <CorpsPanel v-else-if="currentTab === 'corps'" />
+      <GenouPanel v-else-if="currentTab === 'genou'" />
+      <TestsPanel v-else-if="currentTab === 'tests'" />
       <SettingsPanel v-else-if="currentTab === 'parametres'" />
       <StubPanel v-else :title="currentLabel" />
     </section>
