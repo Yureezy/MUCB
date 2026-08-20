@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E0CFA8">
+<title>Détente — carnet de salle</title>
+<style>
+  :root{
+    --parquet:#E0CFA8;--parquet-dk:#C9B489;--chalk:#FAF6EC;--ink:#171B21;--ink-soft:#5C6472;
+    --line:#1B4B8F;--sienna:#B03A16;--gold:#8A6D1F;--rule:rgba(23,27,33,.14);--rail:26px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--parquet);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;
+    padding-left:var(--rail);padding-bottom:env(safe-area-inset-bottom);-webkit-text-size-adjust:100%}
+  .rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);background:var(--parquet-dk);
+    border-right:1px solid var(--rule);z-index:40;
+    background-image:repeating-linear-gradient(to bottom,var(--ink) 0 1px,transparent 1px 12px),
+      repeating-linear-gradient(to bottom,transparent 0 59px,var(--ink) 59px 60px);
+    background-size:9px 12px,17px 60px;background-position:right 0,right 0;background-repeat:repeat-y}
+  .rail::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(to bottom,var(--parquet-dk),transparent 8%,transparent 92%,var(--parquet-dk))}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px 64px}
+
+  header{padding:26px 0 18px}
+  .eyebrow{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--line);font-weight:600}
+  h1{font-size:clamp(30px,10vw,42px);line-height:.94;font-weight:900;letter-spacing:-.03em;
+    text-transform:uppercase;margin:8px 0 10px}
+  h1 em{font-style:normal;display:block;color:var(--line)}
+  .sub{color:var(--ink-soft);font-size:14px;max-width:34em;margin:0}
+
+  header.site{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+    padding:22px 0 16px;border-bottom:2px solid var(--ink)}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--ink)}
+  .brand .mark{width:20px;height:40px;flex:0 0 auto;color:var(--line)}
+  .word{display:block;font-size:26px;font-weight:900;letter-spacing:-.035em;text-transform:uppercase;line-height:.9}
+  .tagline{display:block;font-size:10.5px;color:var(--ink-soft);letter-spacing:.14em;
+    text-transform:uppercase;margin-top:4px}
+  .whoami{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--ink-soft);
+    text-align:right;line-height:1.4;letter-spacing:.03em;padding:9px 0 0}
+  .whoami b{color:var(--line);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+
+  .swatches{display:flex;gap:8px;flex-wrap:wrap}
+  .swatches button{width:44px;height:44px;border-radius:3px;cursor:pointer;padding:0;
+    border:2px solid var(--rule);position:relative;overflow:hidden}
+  .swatches button i{position:absolute;left:0;right:0;bottom:0;height:38%;display:block}
+  .swatches button u{position:absolute;right:0;top:0;bottom:0;width:26%;display:block}
+  .swatches button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--parquet),0 0 0 4px var(--ink)}
+  input[type=color]{width:100%;height:46px;padding:3px;border:1px solid var(--rule);
+    border-radius:2px;background:#fff;cursor:pointer}
+  .lede{font-size:17px;line-height:1.45;margin:0 0 14px;font-weight:500}
+  .cta{appearance:none;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;background:var(--ink);color:var(--chalk);border:0;border-radius:3px;
+    padding:13px 18px;cursor:pointer;margin-top:6px}
+  .cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .cta:focus-visible{outline:2px solid var(--line);outline-offset:2px}
+  .ctas{display:flex;gap:8px;flex-wrap:wrap}
+
+  .nav-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .nav-list li{border-top:1px solid var(--rule);padding-top:10px}
+  .nav-list li:first-child{border-top:0;padding-top:0}
+  .nav-list button{appearance:none;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;
+    text-align:left;color:var(--ink);width:100%}
+  .nav-list b{display:block;font-size:14px;font-weight:800}
+  .nav-list span{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px}
+
+  .out{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    border-top:1px solid var(--rule);padding:11px 0}
+  .out:first-of-type{border-top:0}
+  .out .k{font-size:13.5px;flex:1}
+  .out .k i{display:block;font-style:normal;font-size:12px;color:var(--ink-soft);margin-top:2px}
+  .out .v{font-family:ui-monospace,Menlo,monospace;font-size:19px;font-weight:700;
+    font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--line)}
+  select{width:100%;padding:11px 10px;font-size:15px;font-family:inherit;font-weight:600;
+    border:1px solid var(--rule);border-radius:2px;background:#fff;color:var(--ink)}
+  .saved{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--line);
+    letter-spacing:.06em;text-transform:uppercase;margin-top:12px;opacity:0;transition:opacity .3s}
+  .saved[data-on]{opacity:1}
+
+  .hero{background:var(--chalk);border:1px solid var(--rule);border-radius:3px;padding:18px 16px 20px;
+    margin:0 0 14px}
+  .hero h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px;font-weight:800}
+  .hero .why{font-size:13px;color:var(--ink-soft);margin:0 0 16px}
+  .fields{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+  .field{flex:1;min-width:96px}
+  .field label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:5px;font-weight:600}
+  .field input{width:100%;padding:11px 10px;font-size:20px;font-weight:700;
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;
+    border:1px solid var(--rule);border-radius:2px;background:#fff;color:var(--ink)}
+  .field input:focus{outline:2px solid var(--line);outline-offset:1px;border-color:transparent}
+
+  .scale{position:relative;height:56px;margin:4px 0 14px}
+  .scale-track{position:absolute;left:0;right:0;top:20px;height:12px;background:var(--parquet-dk);
+    border:1px solid var(--rule);border-radius:1px;overflow:hidden}
+  .scale-fill{height:100%;width:0;background:var(--line);transition:width .45s cubic-bezier(.2,.7,.3,1)}
+  .scale-goal{position:absolute;top:12px;bottom:16px;width:2px;background:var(--accent2)}
+  .scale-goal span{position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+    font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:700;color:var(--sienna);
+    white-space:nowrap;letter-spacing:.04em}
+  .ticks{position:absolute;left:0;right:0;top:36px;display:flex;justify-content:space-between;
+    font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--ink-soft)}
+  .verdict{border-top:1px solid var(--rule);padding-top:14px}
+  .ratio-big{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:34px;font-weight:700;
+    line-height:1;font-variant-numeric:tabular-nums}
+  .ratio-big small{font-size:14px;color:var(--ink-soft);font-weight:400}
+  .verdict p{margin:8px 0 0;font-size:14px}
+  .verdict strong{color:var(--line)}
+
+  /* barre de navigation */
+  .bar{position:sticky;top:0;z-index:60;display:flex;align-items:stretch;gap:0;
+    margin:0 -16px;padding:0 10px;background:var(--parquet);border-bottom:2px solid var(--ink)}
+  .bar .logo{display:flex;align-items:center;gap:7px;padding:0 10px 0 6px;flex:0 0 auto;
+    border:0;background:none;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .bar .logo svg{width:17px;height:26px;color:var(--line)}
+  .bar .logo b{font-size:15px;font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
+  nav.main{flex:1 1 auto;display:flex;align-items:stretch;gap:0;overflow-x:auto;
+    scrollbar-width:none;min-width:0}
+  nav.main::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;appearance:none;background:none;border:0;cursor:pointer;
+    padding:13px 9px 11px;font-size:11.5px;font-weight:400;letter-spacing:.02em;color:var(--ink-soft);
+    border-bottom:2px solid transparent;font-family:inherit;white-space:nowrap;margin-bottom:-2px}
+  .tab[aria-selected="true"],.tab[data-in]{color:var(--ink);border-bottom-color:var(--line);font-weight:600}
+  .tab:focus-visible{outline:2px solid var(--line);outline-offset:-2px}
+  .grp{position:relative;flex:0 0 auto}
+  .grp > .tab::after{content:"";display:inline-block;margin-left:5px;vertical-align:middle;
+    border:3.5px solid transparent;border-top-color:currentColor;transform:translateY(2px)}
+  .menu{display:none;position:absolute;top:100%;left:0;min-width:172px;z-index:70;
+    background:var(--chalk);border:1px solid var(--ink);border-top:0;border-radius:0 0 3px 3px;
+    box-shadow:0 8px 20px rgba(23,27,33,.18);padding:5px 0}
+  .menu[data-open]{display:block}
+  .menu button{display:block;width:100%;text-align:left;appearance:none;background:none;border:0;
+    cursor:pointer;font-family:inherit;font-size:13px;color:var(--ink);padding:9px 14px}
+  .menu button:hover,.menu button:focus-visible{background:var(--parquet-dk);outline:none}
+  .menu button[aria-selected="true"]{color:var(--line);font-weight:700}
+  .authbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding-left:8px}
+  .authbar button{appearance:none;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;
+    padding:7px 10px;border-radius:2px;white-space:nowrap;letter-spacing:.02em}
+  .authbar .lin{background:none;border:1px solid var(--rule);color:var(--ink-soft)}
+  .authbar .reg{background:var(--ink);border:1px solid var(--ink);color:var(--chalk)}
+  .authbar .me{background:var(--line);border:1px solid var(--line);color:#fff;font-weight:700}
+  @media (max-width:560px){
+    .bar .logo b{display:none}
+    .tab{padding:13px 7px 11px;font-size:11px}
+    .authbar button{padding:7px 8px;font-size:10.5px}
+  }
+
+  /* fenetre de connexion */
+  .veil{display:none;position:fixed;inset:0;z-index:90;background:rgba(23,27,33,.55);
+    padding:24px 16px;overflow-y:auto}
+  .veil[data-open]{display:block}
+  .modal{background:var(--chalk);border:1px solid var(--ink);border-radius:4px;max-width:400px;
+    margin:32px auto;padding:20px 18px 22px}
+  .modal h3{margin:0 0 3px;font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+  .modal .meta{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--line);
+    letter-spacing:.06em;text-transform:uppercase;margin:0 0 16px;font-weight:600}
+  .modal label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-soft);margin:0 0 5px;font-weight:600}
+  .modal input{width:100%;padding:11px 10px;font-size:16px;font-family:inherit;
+    border:1px solid var(--rule);border-radius:2px;background:#fff;color:var(--ink);margin-bottom:12px}
+  .modal .err{color:var(--sienna);font-size:13px;margin:0 0 10px;min-height:0}
+  .modal .swap{background:none;border:0;padding:0;margin-top:14px;cursor:pointer;font-family:inherit;
+    font-size:13px;color:var(--line);text-decoration:underline;text-underline-offset:3px}
+  .modal .close{float:right;background:none;border:0;font-size:22px;line-height:1;cursor:pointer;
+    color:var(--ink-soft);padding:0 0 0 10px;margin-top:-4px}
+  .notice{background:var(--parquet-dk);border-radius:2px;padding:10px 12px;font-size:12.5px;
+    margin:14px 0 0;line-height:1.45}
+  .panel{display:none;padding-top:20px}
+  .panel[data-active]{display:block;animation:rise .28s ease-out}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .card{background:var(--chalk);border:1px solid var(--rule);border-radius:3px;padding:16px;margin-bottom:14px}
+  .card > h3{font-size:15px;font-weight:900;letter-spacing:-.01em;margin:0 0 2px;text-transform:uppercase}
+  .card .meta{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--line);letter-spacing:.06em;
+    text-transform:uppercase;margin:0 0 14px;font-weight:600}
+  .card p{font-size:14px;margin:0 0 10px}
+  .card p:last-child{margin-bottom:0}
+  .card h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--line);
+    margin:16px 0 7px;font-weight:800}
+
+  .picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .pick{appearance:none;font-family:inherit;cursor:pointer;text-align:left;background:var(--chalk);
+    border:1px solid var(--rule);border-radius:3px;padding:11px 12px;color:var(--ink)}
+  .pick b{display:block;font-size:13px;font-weight:800;letter-spacing:-.01em}
+  .pick span{font-size:11px;color:var(--ink-soft);font-family:ui-monospace,Menlo,monospace}
+  .pick[aria-pressed="true"]{background:var(--line);border-color:var(--line);color:#fff}
+  .pick[aria-pressed="true"] span{color:rgba(255,255,255,.75)}
+
+  .toggle{display:flex;gap:0;margin-bottom:16px;border:1px solid var(--ink);border-radius:3px;overflow:hidden}
+  .toggle button{flex:1;appearance:none;font-family:inherit;font-size:12px;font-weight:800;
+    letter-spacing:.07em;text-transform:uppercase;padding:11px 8px;cursor:pointer;border:0;
+    background:var(--chalk);color:var(--ink)}
+  .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--chalk)}
+
+  .ex{border-top:1px solid var(--rule);padding:13px 0}
+  .ex:first-of-type{border-top:0;padding-top:2px}
+  .ex-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .ex-name{font-size:14px;font-weight:700;flex:1}
+  .ex-dose{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--line);font-weight:600;white-space:nowrap}
+  .ex-note{font-size:12.5px;color:var(--ink-soft);margin:4px 0 0}
+  .ex-link{appearance:none;background:none;border:0;padding:0;margin:6px 0 0;cursor:pointer;
+    font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:600;color:var(--line);
+    text-decoration:underline;text-underline-offset:3px;letter-spacing:.04em}
+  .dots{display:flex;gap:7px;margin-top:9px}
+  .dot{width:26px;height:26px;border-radius:50%;padding:0;cursor:pointer;border:1.5px solid var(--ink);
+    background:transparent;transition:background .15s,transform .15s}
+  .dot[aria-pressed="true"]{background:var(--ink);transform:scale(.9)}
+  .dot:focus-visible{outline:2px solid var(--line);outline-offset:2px}
+
+  .move{background:var(--chalk);border:1px solid var(--rule);border-radius:3px;margin-bottom:10px;overflow:hidden}
+  .move-btn{width:100%;appearance:none;background:none;border:0;cursor:pointer;font-family:inherit;
+    text-align:left;padding:14px 44px 14px 14px;position:relative;color:var(--ink)}
+  .move-btn b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
+  .move-btn i{display:block;font-style:normal;font-size:12px;color:var(--ink-soft);margin-top:2px}
+  .move-btn::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    font-family:ui-monospace,Menlo,monospace;font-size:22px;color:var(--line);line-height:1}
+  .move-btn[aria-expanded="true"]::after{content:"−"}
+  .move-btn[aria-expanded="true"]{background:var(--parquet-dk)}
+  .move-body{display:none;padding:0 14px 16px;border-top:1px solid var(--rule)}
+  .move-body[data-open]{display:block}
+  .frames{display:flex;gap:8px;margin:14px 0 4px}
+  .frame{flex:1;background:var(--parquet-dk);border-radius:2px;padding:4px 0 0}
+  .frame svg{width:100%;height:auto;display:block}
+  .frame span{display:block;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:10px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:2px 0 6px;font-weight:600}
+  .move-body h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--line);
+    margin:16px 0 7px;font-weight:800}
+  .move-body p{font-size:14px;margin:0 0 10px}
+  .move-body ol,.move-body ul{margin:0;padding-left:20px;font-size:14px}
+  .move-body li{margin-bottom:7px}
+  .move-body li:last-child{margin-bottom:0}
+  .errors li{color:var(--sienna)}
+  .startbox{background:var(--parquet-dk);border-radius:2px;padding:11px 12px;margin-top:14px;font-size:13.5px}
+  .startbox b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:4px}
+
+  /* diagnostics */
+  .diag{border-top:1px solid var(--rule);padding:14px 0 0;margin-top:14px}
+  .diag:first-of-type{border-top:0;margin-top:0}
+  .diag-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .diag-name{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+  .diag-val{font-family:ui-monospace,Menlo,monospace;font-size:26px;font-weight:700;
+    font-variant-numeric:tabular-nums;line-height:1}
+  .diag-bar{height:7px;background:var(--parquet-dk);border:1px solid var(--rule);border-radius:1px;
+    margin:9px 0 8px;position:relative;overflow:hidden}
+  .diag-bar i{position:absolute;top:0;bottom:0;left:0;background:var(--line);width:0;transition:width .4s}
+  .diag-zones{display:flex;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;color:var(--ink-soft);
+    justify-content:space-between;margin-top:-4px;margin-bottom:8px}
+  .diag p{font-size:13.5px;margin:0}
+  .diag p b{color:var(--line)}
+  .diag.warn p b{color:var(--sienna)}
+
+  .timer{background:var(--ink);color:var(--chalk);border-radius:3px;padding:18px 16px;margin-bottom:14px}
+  .timer h3{margin:0 0 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--parquet-dk);font-weight:700}
+  .clock{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:52px;font-weight:700;line-height:1;
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-bottom:14px}
+  .clock.done{color:#F2B705}
+  .presets{display:flex;gap:8px;flex-wrap:wrap}
+  .presets button{appearance:none;font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:600;
+    background:transparent;color:var(--chalk);border:1px solid rgba(250,246,236,.4);border-radius:2px;
+    padding:9px 13px;cursor:pointer}
+  .presets button.go{background:var(--chalk);color:var(--ink);border-color:var(--chalk);font-weight:700}
+
+  .counter{display:flex;align-items:center;gap:14px;margin-top:12px}
+  .count-val{font-family:ui-monospace,Menlo,monospace;font-size:40px;font-weight:700;
+    font-variant-numeric:tabular-nums;line-height:1;min-width:2.4ch}
+  .count-btns{display:flex;gap:8px}
+  .count-btns button{width:46px;height:46px;font-size:22px;font-weight:700;cursor:pointer;
+    background:var(--chalk);border:1.5px solid var(--ink);border-radius:3px;color:var(--ink);
+    font-family:inherit;line-height:1}
+  .band{margin-top:12px;height:8px;background:var(--parquet-dk);border:1px solid var(--rule);
+    border-radius:1px;position:relative;overflow:hidden}
+  .band-fill{height:100%;width:0;background:var(--line);transition:width .3s}
+  .band-zone{position:absolute;top:0;bottom:0;left:62.5%;right:0;
+    background:repeating-linear-gradient(45deg,rgba(176,58,22,.35) 0 4px,transparent 4px 8px)}
+  .count-label{font-size:12.5px;color:var(--ink-soft);margin-top:7px}
+
+  input[type=range]{width:100%;accent-color:var(--sienna);height:32px}
+  .pain-out{font-family:ui-monospace,Menlo,monospace;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+  .flag{border-left:3px solid var(--sienna);padding:10px 0 10px 12px;margin-top:12px;font-size:14px;
+    background:rgba(176,58,22,.06)}
+  .flag.ok{border-color:var(--line);background:rgba(27,75,143,.06)}
+  .flag b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+
+  table.grid{width:100%;border-collapse:collapse;font-size:13px}
+  table.grid th{text-align:left;font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ink-soft);padding:0 6px 8px 0;font-weight:700}
+  table.grid td{padding:8px 6px 8px 0;border-top:1px solid var(--rule);vertical-align:top}
+  table.grid td:first-child{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--line);white-space:nowrap}
+  table.grid tr.deload td{background:var(--accent2-soft)}
+  table.grid tr.deload td:first-child{color:var(--gold)}
+  .log input{width:88px;padding:7px 8px;font-family:ui-monospace,Menlo,monospace;font-size:15px;
+    border:1px solid var(--rule);border-radius:2px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+  .log td{padding:6px 0;border-top:1px solid var(--rule);font-size:14px}
+  .log td:first-child{font-weight:600;font-family:inherit;color:var(--ink)}
+  .log th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);
+    padding:0 0 8px;font-weight:600}
+
+  figure{margin:14px 0 0}
+  figure svg{width:100%;height:auto;display:block;background:var(--parquet-dk);border-radius:2px}
+  figcaption{font-size:12.5px;color:var(--ink-soft);margin-top:7px}
+  ul.tight{margin:0;padding-left:18px;font-size:14px}
+  ul.tight li{margin-bottom:7px}
+  ul.tight li:last-child{margin-bottom:0}
+  ol.tight{margin:0;padding-left:20px;font-size:14px}
+  ol.tight li{margin-bottom:7px}
+  .foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink-soft)}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="rail" aria-hidden="true"></div>
+<div class="wrap">
+
+  <div class="bar">
+    <button class="logo" type="button" data-goto="t-home" aria-label="Accueil Verticale">
+      <svg viewBox="0 0 18 28" aria-hidden="true">
+        <line x1="11" y1="1" x2="11" y2="27" stroke="currentColor" stroke-width="2"/>
+        <g stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="4" x2="11" y2="4"/><line x1="7" y1="9" x2="11" y2="9"/>
+          <line x1="3" y1="14" x2="11" y2="14"/><line x1="7" y1="19" x2="11" y2="19"/>
+          <line x1="3" y1="24" x2="11" y2="24"/>
+        </g>
+        <line x1="17" y1="2" x2="14" y2="26" stroke="var(--accent2)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <b>Verticale</b>
+    </button>
+
+    <nav class="main" aria-label="Navigation">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p-home" id="t-home">Accueil</button>
+
+      <span class="grp">
+        <button class="tab" type="button" aria-haspopup="true" aria-expanded="false" data-menu="m-phys">Physique</button>
+        <span class="menu" id="m-phys">
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-moi" id="t-moi">Mon profil</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-profil" id="t-profil">Force-vitesse</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-plan" id="t-plan">Plan 12 semaines</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-seance" id="t-seance">Séance du jour</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-gestes" id="t-gestes">Gestes expliqués</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-chrono" id="t-chrono">Chrono</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-appuis" id="t-appuis">Appuis</button>
+        </span>
+      </span>
+
+      <span class="grp">
+        <button class="tab" type="button" aria-haspopup="true" aria-expanded="false" data-menu="m-bask">Basket</button>
+        <span class="menu" id="m-bask">
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-tir" id="t-tir">Le tir</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-dribble" id="t-dribble">Le dribble</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-passe" id="t-passe">La passe</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-ecrans" id="t-ecrans">Les écrans</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-defense" id="t-defense">La défense</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-rebond" id="t-rebond">Le rebond</button>
+        </span>
+      </span>
+
+      <span class="grp">
+        <button class="tab" type="button" aria-haspopup="true" aria-expanded="false" data-menu="m-sante">Santé</button>
+        <span class="menu" id="m-sante">
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-corps" id="t-corps">Corps &amp; récupération</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-genou" id="t-genou">Genou</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-tests" id="t-tests">Tests</button>
+        </span>
+      </span>
+
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-debut" id="t-debut">Débuter</button>
+    </nav>
+
+    <div class="authbar" id="authbar"></div>
+  </div>
+
+  <div class="whoami" id="whoami"></div>
+
+  <!-- ══ ACCUEIL ══ -->
+  <section class="panel" data-active id="p-home" role="tabpanel" aria-labelledby="t-home">
+    <div class="card">
+      <p class="lede">Un carnet d'entraînement pour gagner de la détente et des appuis au basket, calibré sur tes mesures et fondé sur ce que dit la recherche — pas sur ce que promettent les programmes en ligne.</p>
+      <p>Tout ce que tu vois ici s'adapte à ta taille, ton poids et ton niveau de force. Deux personnes différentes n'y trouveront pas les mêmes objectifs de charge, ni les mêmes volumes de saut, ni les mêmes priorités.</p>
+      <div class="ctas">
+        <button class="cta" type="button" data-goto="t-moi">Renseigner mon profil</button>
+        <button class="cta ghost" type="button" data-goto="t-debut">Je débute</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Comment s'en servir</h3>
+      <p class="meta">Quatre étapes</p>
+      <ol class="tight">
+        <li><b>Renseigne ton profil.</b> Taille, poids, force actuelle. Tout le reste du site se recalibre à partir de là.</li>
+        <li><b>Situe-toi.</b> L'onglet Force-vitesse te dit quelle qualité te bloque : la force pure, l'élasticité ou la réactivité. Trois athlètes avec la même détente peuvent avoir besoin de trois programmes opposés.</li>
+        <li><b>Suis le plan.</b> Douze semaines en trois blocs, avec les charges et les volumes semaine par semaine. Une version allégée de huit semaines existe pour les débutants.</li>
+        <li><b>Reteste toutes les quatre semaines.</b> Mêmes conditions à chaque fois. C'est la seule façon de savoir si ça marche.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Ce qu'il y a dedans</h3>
+      <p class="meta">Navigation</p>
+      <ul class="nav-list">
+        <li><button type="button" data-goto="t-moi"><b>Mon profil</b><span>Tes mesures, tes objectifs de charge, et l'écart qui te sépare du cercle.</span></button></li>
+        <li><button type="button" data-goto="t-debut"><b>Débuter</b><span>Programme d'accès de 8 semaines, lexique, et les conseils courants à écarter.</span></button></li>
+        <li><button type="button" data-goto="t-profil"><b>Force-vitesse</b><span>Trois diagnostics à partir de tes sauts pour trouver ton facteur limitant.</span></button></li>
+        <li><button type="button" data-goto="t-plan"><b>Plan 12 semaines</b><span>Accumulation, intensification, expression. Version intersaison et version en saison.</span></button></li>
+        <li><button type="button" data-goto="t-seance"><b>Séance</b><span>Les quatre séances types, avec les séries à cocher au fur et à mesure.</span></button></li>
+        <li><button type="button" data-goto="t-gestes"><b>Gestes</b><span>Dix exercices expliqués avec schémas, points de contrôle et erreurs fréquentes.</span></button></li>
+        <li><button type="button" data-goto="t-chrono"><b>Chrono</b><span>Minuteur de repos et compteur de contacts au sol.</span></button></li>
+        <li><button type="button" data-goto="t-appuis"><b>Appuis</b><span>Changement de direction, décélération, test 505.</span></button></li>
+        <li><button type="button" data-goto="t-corps"><b>Corps</b><span>Prise de masse, protéines, récupération.</span></button></li>
+        <li><button type="button" data-goto="t-genou"><b>Genou</b><span>Contrôle quotidien du tendon rotulien et gestion de la charge.</span></button></li>
+        <li><button type="button" data-goto="t-tests"><b>Tests</b><span>La batterie complète et le protocole pour la passer proprement.</span></button></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Ce que ce site n'est pas</h3>
+      <p class="meta">Pour situer</p>
+      <p>Ce n'est pas un programme miracle. Les gains réels sur la détente sont de l'ordre de quelques centimètres par cycle de douze semaines, et il faut au minimum dix semaines et une vingtaine de séances avant que quoi que ce soit de significatif apparaisse. Les promesses de vingt-cinq centimètres en huit semaines relèvent du marketing.</p>
+      <p>Ce n'est pas non plus un avis médical. Une douleur qui s'installe se fait examiner par un professionnel, pas gérer avec une page web.</p>
+      <p>Enfin, un coach en chair et en os qui corrige ton squat en direct vaudra toujours mieux qu'un écran. Ce carnet sert à structurer et à mesurer, pas à remplacer un œil extérieur.</p>
+    </div>
+
+
+    <div class="card">
+      <h3>Couleurs du club</h3>
+      <p class="meta">Charte graphique</p>
+      <p>Choisis une couleur d'accent et une couleur de fond : tout le site se recolore, schémas compris. Le réglage vaut pour cet appareil, quel que soit le joueur connecté.</p>
+      <div class="swatches" id="presets"></div>
+      <div class="fields" style="margin-top:14px">
+        <div class="field"><label for="c-acc">Accent</label>
+          <input id="c-acc" type="color" value="#1B4B8F"></div>
+        <div class="field"><label for="c-bg">Fond</label>
+          <input id="c-bg" type="color" value="#E0CFA8"></div>
+      </div>
+      <button class="cta ghost" type="button" id="c-reset">Revenir au thème par défaut</button>
+    </div>
+
+    <div class="card">
+      <h3>Tes données</h3>
+      <p class="meta">Où elles vont</p>
+      <p>Tout ce que tu saisis reste dans le navigateur de cet appareil. Rien n'est envoyé nulle part, il n'y a ni compte ni serveur. Conséquence : tes données ne suivent pas d'un téléphone à l'autre, et effacer les données du navigateur les efface aussi.</p>
+      <button class="cta ghost" type="button" id="wipe">Effacer mes données</button>
+    </div>
+  </section>
+
+  <!-- ══ MON PROFIL ══ -->
+  <section class="panel" id="p-moi" role="tabpanel" aria-labelledby="t-moi">
+    <div class="card">
+      <h3>Mes mesures</h3>
+      <p class="meta">Saisi une fois, conservé sur cet appareil</p>
+      <div class="fields">
+        <div class="field"><label for="pname">Prénom</label>
+          <input id="pname" type="text" placeholder="—" style="font-size:16px"></div>
+        <div class="field"><label for="ph">Taille (cm)</label>
+          <input id="ph" type="number" inputmode="decimal" placeholder="188" min="120" max="240"></div>
+      </div>
+      <div class="fields">
+        <div class="field"><label for="bw">Poids (kg)</label>
+          <input id="bw" type="number" inputmode="decimal" placeholder="75" min="30" max="200"></div>
+        <div class="field"><label for="sq">Squat 1RM (kg)</label>
+          <input id="sq" type="number" inputmode="decimal" placeholder="80" min="0" max="400"></div>
+      </div>
+      <div class="fields">
+        <div class="field"><label for="reach">Allonge debout (cm)</label>
+          <input id="reach" type="number" inputmode="decimal" placeholder="estimée" min="150" max="300"></div>
+        <div class="field"><label for="vert">Détente avec élan (cm)</label>
+          <input id="vert" type="number" inputmode="decimal" placeholder="60" min="10" max="130"></div>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-soft);margin:0 0 14px">Allonge debout : bras levé, pieds au sol, du sol au bout des doigts. Laisse vide et elle sera estimée à partir de ta taille — mais mesure-la, l'estimation se trompe facilement de plusieurs centimètres.</p>
+      <div class="fields">
+        <div class="field"><label for="lvl">Niveau</label>
+          <select id="lvl">
+            <option value="deb">Débutant en musculation</option>
+            <option value="int" selected>Confirmé</option>
+            <option value="adv">Compétiteur / semi-pro</option>
+          </select></div>
+      </div>
+      <div class="fields">
+        <div class="field"><label for="per">Période</label>
+          <select id="per">
+            <option value="off" selected>Intersaison</option>
+            <option value="in">En saison</option>
+          </select></div>
+      </div>
+      <div class="saved" id="saved">Enregistré</div>
+    </div>
+
+    <div class="hero">
+      <h2>Ta force relative</h2>
+      <p class="why">C'est le rapport squat / poids de corps qui prédit la détente, pas la charge brute.</p>
+      <div class="scale">
+        <div class="scale-track"><div class="scale-fill" id="fill"></div></div>
+        <div class="scale-goal" style="left:66.7%"><span>objectif 1,5×</span></div>
+        <div class="ticks"><span>0,5×</span><span>1,0×</span><span>1,5×</span><span>2,0×</span></div>
+      </div>
+      <div class="verdict">
+        <div class="ratio-big"><span id="ratio">—</span>× <small id="target"></small></div>
+        <p id="phase"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Tes objectifs chiffrés</h3>
+      <p class="meta">Recalculés à partir de tes mesures</p>
+      <div class="out"><span class="k">Squat cible <i>1,5 × ton poids — le seuil où la force cesse d'être le frein principal</i></span><span class="v" id="o-sq15">—</span></div>
+      <div class="out"><span class="k">Squat élite <i>2 × ton poids — territoire des très bons sauteurs</i></span><span class="v" id="o-sq20">—</span></div>
+      <div class="out"><span class="k">Protéines par jour <i>1,6 à 2,2 g par kilo de poids de corps</i></span><span class="v" id="o-prot">—</span></div>
+      <div class="out"><span class="k">Prise de poids max <i>0,25 à 0,5 % du poids par semaine, si tu cherches à en prendre</i></span><span class="v" id="o-gain">—</span></div>
+      <div class="out"><span class="k">Contacts par séance <i>volume de sauts adapté à ton niveau et à ta période</i></span><span class="v" id="o-cont">—</span></div>
+    </div>
+
+    <div class="card">
+      <h3>L'écart avec le cercle</h3>
+      <p class="meta">Ce qu'il te manque pour dunker</p>
+      <p id="dunk-txt">Renseigne ta taille et ta détente pour voir l'écart.</p>
+      <div class="out"><span class="k">Allonge debout <i id="reach-src">—</i></span><span class="v" id="o-reach">—</span></div>
+      <div class="out"><span class="k">Hauteur atteinte en saut <i>allonge + détente avec élan</i></span><span class="v" id="o-att">—</span></div>
+      <div class="out"><span class="k">Toucher le cercle <i>le cercle est à 305 cm</i></span><span class="v" id="o-rim">—</span></div>
+      <div class="out"><span class="k">Dunk à une main <i>il faut environ 15 cm au-dessus du cercle pour passer le ballon</i></span><span class="v" id="o-dunk">—</span></div>
+    </div>
+  </section>
+
+  <!-- ══ DÉBUTER ══ -->
+  <section class="panel" id="p-debut" role="tabpanel" aria-labelledby="t-debut">
+    <div class="card">
+      <h3>Commence ici</h3>
+      <p class="meta">Si tu n'as jamais suivi de préparation physique</p>
+      <p>Le reste de cette page est écrit pour quelqu'un qui s'entraîne déjà sérieusement. Si c'est ton premier programme, ne va pas directement au plan de douze semaines : tu te blesseras avant d'en voir les bénéfices.</p>
+      <p>Cet onglet contient une version allégée qui te prépare à tout le reste, plus un lexique pour décoder le vocabulaire des autres onglets.</p>
+    </div>
+
+    <div class="card">
+      <h3>Les trois choses qui comptent</h3>
+      <p class="meta">Tout le reste est du détail</p>
+      <ol class="tight">
+        <li><b>Devenir plus fort par rapport à ton poids.</b> Sauter, c'est pousser le sol assez fort pour décoller. Un corps plus fort à poids égal décolle plus haut. C'est pour ça qu'on va en salle, pas pour la silhouette.</li>
+        <li><b>Apprendre à produire cette force vite.</b> Une impulsion dure environ deux dixièmes de seconde. Être fort lentement ne sert à rien : il faut entraîner la vitesse d'expression, et ça s'appelle la pliométrie.</li>
+        <li><b>Monter progressivement.</b> C'est la partie que tout le monde saute, et c'est celle qui envoie les gens chez le kiné. La règle : jamais plus de 20 % de sauts en plus d'une semaine à l'autre.</li>
+      </ol>
+      <p style="margin-top:12px">Si tu ne retiens que ça, tu es déjà devant la majorité des gens qui « travaillent leur détente ».</p>
+    </div>
+
+    <div class="card">
+      <h3>Programme de départ — 8 semaines</h3>
+      <p class="meta">Deux séances par semaine, matériel minimal</p>
+      <p>Objectif : construire la base pour pouvoir attaquer le plan de douze semaines sans casse. Deux séances, avec au moins deux jours entre les deux.</p>
+      <h4>Séance A — force</h4>
+      <ul class="tight">
+        <li><b>Goblet squat</b> — un haltère tenu contre la poitrine à deux mains, 3 × 10. La position force le buste à rester droit, c'est la meilleure façon d'apprendre le squat.</li>
+        <li><b>Soulevé de terre roumain aux haltères</b> — 3 × 10. Voir la fiche détaillée dans l'onglet Gestes.</li>
+        <li><b>Fente avant</b> — 3 × 8 par jambe.</li>
+        <li><b>Mollets debout</b> — 3 × 12, tempo lent.</li>
+        <li><b>Wall sit</b> — 3 × 30 s.</li>
+      </ul>
+      <h4>Séance B — sauts</h4>
+      <ul class="tight">
+        <li><b>Sauts verticaux</b> — 4 × 5, effort maximal, récupération complète.</li>
+        <li><b>Sauts horizontaux</b> — 3 × 5, réception contrôlée et tenue.</li>
+        <li><b>Montées sur boîte</b> — 3 × 5, tu montes en sautant et tu redescends en marchant. Jamais en sautant : la descente est ce qui abîme les genoux.</li>
+        <li><b>Technique d'appel</b> — 10 min sur panier réglé bas.</li>
+      </ul>
+      <table class="grid" style="margin-top:16px">
+        <thead><tr><th>Sem.</th><th>Charge</th><th>Contacts</th></tr></thead>
+        <tbody>
+          <tr><td>1-2</td><td>Léger, on apprend les gestes</td><td>25</td></tr>
+          <tr><td>3-4</td><td>+2,5 kg par semaine si le geste est propre</td><td>30</td></tr>
+          <tr><td>5-6</td><td>On continue à charger</td><td>35</td></tr>
+          <tr><td>7</td><td>Semaine la plus dure</td><td>40</td></tr>
+          <tr class="deload"><td>8</td><td>Décharge, puis tests</td><td>20</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px">Au bout des huit semaines, tu passes au plan de douze semaines. Et tu peux enfin mesurer ton profil sans que les chiffres soient du bruit.</p>
+    </div>
+
+    <div class="card">
+      <h3>Ce qui ne marche pas</h3>
+      <p class="meta">Conseils courants à écarter</p>
+      <ul class="tight">
+        <li><b>Les extensions de mollets à 50 ou 100 répétitions.</b> Cent répétitions au poids de corps, c'est de l'endurance musculaire. La détente demande de la force et de la vitesse, donc peu de répétitions avec de la charge. C'est la logique des programmes des années 90 type Air Alert, et c'est précisément ce qui a été abandonné.</li>
+        <li><b>Les étirements pour sauter plus haut.</b> S'étirer n'augmente pas la détente. Pire : des étirements passifs longs juste avant un effort explosif réduisent temporairement la puissance. La mobilité reste utile — pour atteindre les bonnes positions au squat — mais elle se travaille en échauffement actif, pas en tenue statique avant de sauter.</li>
+        <li><b>Les lests aux chevilles et les chaussures « à ressort ».</b> Aucun bénéfice démontré, et une charge supplémentaire sur des tendons déjà sollicités.</li>
+        <li><b>Sauter tous les jours.</b> Le progrès se fait pendant la récupération. Deux à trois séances de sauts par semaine au maximum.</li>
+        <li><b>Les promesses chiffrées et datées.</b> « +25 cm en 8 semaines », « détente garantie en 2 semaines » : les gains réels significatifs demandent au minimum dix semaines et une vingtaine de séances. Quand un programme promet le contraire, il vend.</li>
+      </ul>
+      <p style="margin-top:12px">En revanche, tout ce qui touche à la technique du dunk lui-même — s'entraîner sur un panier plus bas, travailler la prise de ballon, utiliser un ballon plus petit, soigner la réception, être patient — c'est du bon conseil. C'est le volet musculation qui est daté dans la plupart des articles grand public.</p>
+    </div>
+
+    <div class="card">
+      <h3>Lexique</h3>
+      <p class="meta">Pour décoder les autres onglets</p>
+      <ul class="tight">
+        <li><b>1RM</b> — la charge maximale que tu peux soulever une seule fois. Sert de référence : « 80 % » veut dire 80 % de cette charge.</li>
+        <li><b>Force relative</b> — ta force divisée par ton poids de corps. C'est elle qui prédit la détente, pas la charge brute.</li>
+        <li><b>Pliométrie</b> — les exercices de saut et de rebond, qui entraînent la vitesse de production de force.</li>
+        <li><b>Contact</b> — une réception au sol. On les compte pour doser le volume de sauts d'une séance.</li>
+        <li><b>Excentrique</b> — la phase où le muscle freine en s'allongeant : la descente du squat, l'atterrissage, l'arrêt en course. C'est la qualité clé du changement de direction.</li>
+        <li><b>Concentrique</b> — la phase où le muscle pousse en se raccourcissant : la remontée du squat, l'impulsion.</li>
+        <li><b>Isométrie</b> — une position tenue sans mouvement, comme le wall sit. Utilisée ici pour la santé du tendon rotulien.</li>
+        <li><b>CMJ</b> — saut avec contre-mouvement : tu descends et tu remontes d'un trait. C'est le saut naturel.</li>
+        <li><b>Squat jump</b> — saut depuis une position basse tenue, sans élan. Isole la force pure.</li>
+        <li><b>Drop jump</b> — tu descends d'une boîte et tu ressautes immédiatement. Exercice avancé.</li>
+        <li><b>Complex training</b> — enchaîner une série lourde puis, après trois minutes, un exercice explosif.</li>
+        <li><b>Tempo 4-0-1</b> — quatre secondes de descente, zéro pause en bas, une seconde de remontée.</li>
+        <li><b>Décharge</b> — une semaine allégée volontairement, pour laisser le corps assimiler. Ce n'est pas du temps perdu, c'est là que les progrès s'installent.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ PROFIL ══ -->
+  <section class="panel" id="p-profil" role="tabpanel" aria-labelledby="t-profil">
+    <div class="card">
+      <h3>Où est ton verrou</h3>
+      <p class="meta">Profil force-vitesse</p>
+      <p>Deux athlètes avec la même détente peuvent avoir besoin de l'inverse l'un de l'autre. Ces trois mesures te disent laquelle de tes qualités bloque : la force pure, l'élasticité lente, ou la réactivité rapide.</p>
+      <p>Il te faut une appli de mesure de saut ou une caméra à 240 images par seconde — ton téléphone en ralenti fait l'affaire.</p>
+      <div class="fields">
+        <div class="field"><label for="sj">Squat jump</label>
+          <input id="sj" type="number" inputmode="decimal" value="40" min="5" max="120"></div>
+        <div class="field"><label for="cmj">CMJ</label>
+          <input id="cmj" type="number" inputmode="decimal" value="45" min="5" max="120"></div>
+      </div>
+      <div class="fields">
+        <div class="field"><label for="cmja">CMJ bras libres</label>
+          <input id="cmja" type="number" inputmode="decimal" value="52" min="5" max="130"></div>
+        <div class="field"><label for="djh">Drop jump (cm)</label>
+          <input id="djh" type="number" inputmode="decimal" value="38" min="5" max="120"></div>
+        <div class="field"><label for="djt">Contact (ms)</label>
+          <input id="djt" type="number" inputmode="numeric" value="220" min="80" max="600"></div>
+      </div>
+
+      <div class="diag" id="d-eur">
+        <div class="diag-head"><span class="diag-name">Ratio élastique</span><span class="diag-val" id="v-eur">1,13</span></div>
+        <div class="diag-bar"><i id="b-eur"></i></div>
+        <div class="diag-zones"><span>1,00</span><span>1,10</span><span>1,25</span></div>
+        <p id="t-eur"></p>
+      </div>
+
+      <div class="diag" id="d-rsi">
+        <div class="diag-head"><span class="diag-name">Indice de réactivité</span><span class="diag-val" id="v-rsi">1,73</span></div>
+        <div class="diag-bar"><i id="b-rsi"></i></div>
+        <div class="diag-zones"><span>0,5</span><span>1,5</span><span>2,5</span><span>3,5</span></div>
+        <p id="t-rsi"></p>
+      </div>
+
+      <div class="diag" id="d-arm">
+        <div class="diag-head"><span class="diag-name">Apport des bras</span><span class="diag-val" id="v-arm">16 %</span></div>
+        <div class="diag-bar"><i id="b-arm"></i></div>
+        <div class="diag-zones"><span>0 %</span><span>10 %</span><span>20 %</span></div>
+        <p id="t-arm"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Trouver ta hauteur de boîte</h3>
+      <p class="meta">Profilage drop jump — à faire une fois</p>
+      <p>La hauteur optimale de drop jump n'est pas une valeur standard, c'est une valeur personnelle. Elle se trouve en testant, et elle change quand tu progresses.</p>
+      <ol class="tight">
+        <li>Filme-toi de profil en ralenti. Teste 20, 30, 40, 50 et 60 cm, deux essais chacun, récupération complète.</li>
+        <li>Pour chaque essai, compte les images où tes pieds touchent le sol. Divise par 240 : c'est ton temps de contact en secondes.</li>
+        <li>Calcule l'indice pour chaque hauteur avec le champ ci-dessus : hauteur de saut divisée par temps de contact.</li>
+        <li>Ta hauteur optimale est celle où l'indice est le plus élevé — pas la plus haute que tu supportes.</li>
+      </ol>
+      <p style="margin-top:12px">Deux signaux d'arrêt : si l'indice baisse quand tu montes la boîte, ou si le temps de contact dépasse 250 millisecondes, tu es au-dessus de tes capacités réactives. Redescends.</p>
+    </div>
+
+    <div class="card">
+      <h3>Lire les trois mesures ensemble</h3>
+      <p class="meta">Ce que ça change dans la programmation</p>
+      <p>Ces qualités sont largement indépendantes : un athlète fort n'est pas forcément réactif, et un athlète réactif n'est pas forcément puissant. C'est précisément pour ça que le test a un intérêt.</p>
+      <ul class="tight">
+        <li><b>Force relative basse + ratio élastique haut</b> : ton élasticité compense un moteur faible. Charge le squat, tu as le plus à gagner là.</li>
+        <li><b>Force relative haute + ratio élastique bas</b> : tu produis de la force mais tu ne sais pas l'exploiter vite. Priorité au travail réactif et au complex training.</li>
+        <li><b>Réactivité basse</b> : quelle que soit ta force, les drop jumps hauts sont contre-productifs. Reconstruis d'abord avec des rebonds courts et des boîtes basses.</li>
+        <li><b>Tout est correct mais la détente stagne</b> : regarde la technique d'appel et l'apport des bras, pas la salle.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ PLAN ══ -->
+  <section class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
+    <div class="toggle" id="season">
+      <button type="button" aria-pressed="true" data-s="off">Intersaison</button>
+      <button type="button" aria-pressed="false" data-s="in">En saison</button>
+    </div>
+    <div class="card" id="season-note"></div>
+
+    <div class="card">
+      <h3>Bloc 1 — Accumulation</h3>
+      <p class="meta">Semaines 1 à 4 — construire le socle</p>
+      <p>On monte le volume avant l'intensité. L'objectif n'est pas de battre des records mais d'installer la tolérance à la charge : c'est le bloc qui protège les trois mois suivants.</p>
+      <table class="grid">
+        <thead><tr><th>Sem.</th><th>Squat</th><th>Plyo</th><th>Repère</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>4 × 6 @ 70 %</td><td>40 contacts</td><td>Sauts simples, pas de drop jump</td></tr>
+          <tr><td>2</td><td>4 × 6 @ 73 %</td><td>45 contacts</td><td>Bondissements horizontaux ajoutés</td></tr>
+          <tr><td>3</td><td>4 × 6 @ 76 %</td><td>50 contacts</td><td>Semaine la plus dure du bloc</td></tr>
+          <tr class="deload"><td>4</td><td>3 × 5 @ 70 %</td><td>25 contacts</td><td>Décharge — volume réduit de 40 %</td></tr>
+        </tbody>
+      </table>
+      <h4>Reste du programme</h4>
+      <p>Soulevé de terre roumain 3 × 8, split squat bulgare 3 × 8 par jambe, Nordic curl 3 × 4, mollets 4 × 10, isométries 5 × 45 s. Deux séances de force, une de pliométrie, une d'appuis.</p>
+    </div>
+
+    <div class="card">
+      <h3>Bloc 2 — Intensification</h3>
+      <p class="meta">Semaines 5 à 8 — charger lourd, introduire le réactif</p>
+      <p>Le volume baisse, l'intensité monte. C'est ici qu'on introduit les drop jumps à ta hauteur optimale et le complex training. Les deux stimulus les plus agressifs du programme arrivent quand ton corps est prêt à les recevoir.</p>
+      <table class="grid">
+        <thead><tr><th>Sem.</th><th>Squat</th><th>Plyo</th><th>Repère</th></tr></thead>
+        <tbody>
+          <tr><td>5</td><td>5 × 4 @ 82 %</td><td>55 contacts</td><td>Drop jumps introduits, 3 × 4</td></tr>
+          <tr><td>6</td><td>5 × 3 @ 86 %</td><td>60 contacts</td><td>Premier bloc de complex training</td></tr>
+          <tr><td>7</td><td>5 × 3 @ 89 %</td><td>65 contacts</td><td>Pic de charge du cycle</td></tr>
+          <tr class="deload"><td>8</td><td>3 × 3 @ 75 %</td><td>30 contacts</td><td>Décharge — retest de la détente en fin de semaine</td></tr>
+        </tbody>
+      </table>
+      <h4>Reste du programme</h4>
+      <p>Soulevé de terre roumain 4 × 5, split squat bulgare lesté 3 × 6, Nordic curl 4 × 4, hip thrust 4 × 5, isométries maintenues. Le travail excentrique à tempo passe en priorité sur la séance d'appuis.</p>
+    </div>
+
+    <div class="card">
+      <h3>Bloc 3 — Expression</h3>
+      <p class="meta">Semaines 9 à 12 — convertir</p>
+      <p>La force est en banque. Ce bloc sert à la rendre disponible dans le dixième de seconde d'un appel. On maintient la charge juste assez pour ne rien perdre, et tout le reste passe sur la vitesse.</p>
+      <table class="grid">
+        <thead><tr><th>Sem.</th><th>Squat</th><th>Plyo</th><th>Repère</th></tr></thead>
+        <tbody>
+          <tr><td>9</td><td>3 × 3 @ 85 %</td><td>70 contacts</td><td>Complex training sur les deux séances</td></tr>
+          <tr><td>10</td><td>3 × 2 @ 87 %</td><td>75 contacts</td><td>Sauts avec élan, technique d'appel chargée</td></tr>
+          <tr><td>11</td><td>3 × 2 @ 87 %</td><td>80 contacts</td><td>Qualité maximale, aucune rep en fatigue</td></tr>
+          <tr class="deload"><td>12</td><td>2 × 3 @ 70 %</td><td>20 contacts</td><td>Affûtage puis batterie de tests complète</td></tr>
+        </tbody>
+      </table>
+      <h4>Après le cycle</h4>
+      <p>Une à deux semaines allégées, puis on recommence un bloc 1 avec les nouvelles charges. La progression sur la détente se construit sur plusieurs cycles enchaînés, pas sur un seul.</p>
+    </div>
+
+    <div class="card">
+      <h3>Échauffement</h3>
+      <p class="meta">12 à 15 minutes — non négociable avant le lourd et le pliométrique</p>
+      <ol class="tight">
+        <li><b>Élévation</b> — 3 min de corde à sauter ou vélo, jusqu'à avoir chaud.</li>
+        <li><b>Mobilité ciblée</b> — genou au mur pour la cheville, 10 par côté ; position 90/90 pour la hanche, 8 par côté. La cheville est le premier facteur limitant du squat profond.</li>
+        <li><b>Activation</b> — pont fessier 10 reps, marche latérale avec élastique 10 pas par côté.</li>
+        <li><b>Montée en charge</b> — barre à vide, puis 50 %, 70 %, 85 % de la charge du jour, 3 à 5 reps chacune.</li>
+        <li><b>Potentiation</b> — 3 sauts submaximaux juste avant la première série lourde.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══ SÉANCE ══ -->
+  <section class="panel" id="p-seance" role="tabpanel" aria-labelledby="t-seance">
+    <div class="picker" id="picker"></div>
+    <div class="card" id="session"></div>
+  </section>
+
+  <!-- ══ GESTES ══ -->
+  <section class="panel" id="p-gestes" role="tabpanel" aria-labelledby="t-gestes">
+    <div class="card">
+      <h3>Comment faire chaque exercice</h3>
+      <p class="meta">Touche un nom pour ouvrir</p>
+      <p>Schémas de profil, départ et position finale. Les erreurs fréquentes sont en rouge — ce sont elles qui blessent, pas la charge.</p>
+    </div>
+    <div id="moves"></div>
+  </section>
+
+  <!-- ══ CHRONO ══ -->
+  <section class="panel" id="p-chrono" role="tabpanel" aria-labelledby="t-chrono">
+    <div class="timer">
+      <h3>Repos entre séries</h3>
+      <div class="clock" id="clock">03:00</div>
+      <div class="presets">
+        <button data-sec="45">45 s</button>
+        <button data-sec="90">90 s</button>
+        <button data-sec="180">3 min</button>
+        <button data-sec="240">4 min</button>
+        <button class="go" id="startstop">Démarrer</button>
+        <button id="reset">Remettre</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Quel repos pour quoi</h3>
+      <p class="meta">Repères</p>
+      <ul class="tight">
+        <li><b>45 s</b> — isométries, accessoires légers, mobilité.</li>
+        <li><b>90 s</b> — assistance, unilatéral, mollets.</li>
+        <li><b>3 min</b> — squat lourd, série à série ; et entre la charge et les sauts en complex training.</li>
+        <li><b>4 min</b> — séries au-delà de 87 %, et entre deux blocs complets de complex.</li>
+      </ul>
+      <p style="margin-top:12px">Sur les sauts pliométriques purs, 45 à 60 secondes suffisent entre séries : la fatigue à éviter est nerveuse, pas métabolique.</p>
+    </div>
+    <div class="card">
+      <h3>Contacts au sol</h3>
+      <p class="meta">Volume pliométrique — séance</p>
+      <p>Un contact = une réception. La cible dépend du bloc : 40-50 en accumulation, 55-65 en intensification, 70-80 en expression. Au-delà de 80, la fatigue dégrade la qualité et charge le tendon pour rien.</p>
+      <div class="counter">
+        <div class="count-val" id="cval">0</div>
+        <div class="count-btns">
+          <button id="cminus" aria-label="Retirer un contact">−</button>
+          <button id="cplus5" aria-label="Ajouter cinq contacts">+5</button>
+          <button id="cplus" aria-label="Ajouter un contact">+1</button>
+        </div>
+      </div>
+      <div class="band"><div class="band-fill" id="cfill"></div><div class="band-zone"></div></div>
+      <p class="count-label" id="clabel">Zone haute 50–80. La zone hachurée, c'est le trop-plein.</p>
+    </div>
+  </section>
+
+  <!-- ══ APPUIS ══ -->
+  <section class="panel" id="p-appuis" role="tabpanel" aria-labelledby="t-appuis">
+    <div class="card">
+      <h3>Freiner avant d'accélérer</h3>
+      <p class="meta">Changement de direction</p>
+      <p>Ce qui limite ton changement de direction, ce n'est pas ta capacité à repartir : c'est ta capacité à t'arrêter. Les pics de force au freinage montent bien au-dessus des forces de propulsion. Chez les joueurs masculins, plus on est rapide en ligne droite, plus le déficit en changement de direction est marqué — la vitesse ne se convertit pas toute seule.</p>
+      <figure>
+        <svg viewBox="0 0 340 150" role="img" aria-label="Schéma du test 505">
+          <line x1="24" y1="118" x2="316" y2="118" stroke="var(--ink)" stroke-width="1.5" opacity=".35"/>
+          <g font-family="ui-monospace,Menlo,monospace" font-size="10" fill="var(--ink)">
+            <text x="24" y="136">0 m</text><text x="176" y="136">10 m</text><text x="286" y="136">15 m</text></g>
+          <g fill="var(--sienna)"><polygon points="30,118 24,118 27,104"/><polygon points="188,118 182,118 185,104"/>
+            <polygon points="298,118 292,118 295,104"/></g>
+          <path d="M27 96 L185 96" stroke="var(--line)" stroke-width="2.5" fill="none"/>
+          <path d="M185 96 L282 96" stroke="var(--line)" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
+          <path d="M282 96 C298 96 298 74 282 74 L185 74" stroke="var(--line)" stroke-width="2.5" fill="none"/>
+          <polygon points="185,74 195,69 195,79" fill="var(--line)"/>
+          <path d="M185 60 L185 40" stroke="var(--ink)" stroke-width="1" opacity=".4"/>
+          <text x="192" y="48" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--ink)">chrono sur ces 5 m aller-retour</text>
+          <text x="30" y="88" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--ink-soft)">élan libre</text>
+        </svg>
+        <figcaption>Le 505 : élan sur 10 m, chrono sur les 5 derniers mètres et le retour. Des deux côtés — l'écart droite/gauche est souvent la vraie information.</figcaption>
+      </figure>
+      <h4>Le déficit de changement de direction</h4>
+      <p>Chronomètre aussi un sprint simple sur 15 m. Soustrais ce temps de ton 505 : la différence isole l'action de changement de direction elle-même, indépendamment de ta vitesse. C'est cette valeur qu'il faut réduire, pas le temps total.</p>
+    </div>
+    <div class="card">
+      <h3>Arrêt sur deux appuis</h3>
+      <p class="meta">Décélération pure — 6 répétitions</p>
+      <p>Sprint 10 m, arrêt net en deux appuis, tenue 2 secondes. Tu ne repars pas : l'objectif est le freinage.</p>
+      <figure>
+        <svg viewBox="0 0 340 120" role="img" aria-label="Schéma de la décélération">
+          <line x1="20" y1="86" x2="320" y2="86" stroke="var(--ink)" stroke-width="1.5" opacity=".35"/>
+          <path d="M24 66 L214 66" stroke="var(--line)" stroke-width="3" fill="none"/>
+          <polygon points="214,66 224,61 224,71" fill="var(--line)"/>
+          <g stroke="#B03A16" stroke-width="3"><line x1="240" y1="52" x2="240" y2="80"/>
+            <line x1="252" y1="52" x2="252" y2="80"/></g>
+          <text x="236" y="44" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" fill="var(--sienna)">2 s</text>
+          <text x="26" y="56" font-family="system-ui,sans-serif" font-size="11" fill="var(--ink-soft)">accélération 10 m</text>
+          <text x="266" y="70" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--ink)">tenue</text>
+        </svg>
+        <figcaption>Deux appuis, hanches basses, tibias verrouillés. Un pas de plus pour te stabiliser et la répétition ne compte pas.</figcaption>
+      </figure>
+      <h4>Progression sur le cycle</h4>
+      <ul class="tight">
+        <li><b>Bloc 1</b> — arrêts programmés, tu sais où tu freines. Angle de 45°.</li>
+        <li><b>Bloc 2</b> — angles serrés à 90° puis 180°, toujours programmés.</li>
+        <li><b>Bloc 3</b> — un partenaire indique la direction au dernier moment. On passe du changement de direction à l'agilité réelle, celle qui contient une décision.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ CORPS ══ -->
+  <section class="panel" id="p-corps" role="tabpanel" aria-labelledby="t-corps">
+    <div class="card">
+      <h3>Faut-il prendre du poids</h3>
+      <p class="meta" id="corps-head">—</p>
+      <p>Tu es léger pour ta taille, et la tentation est de vouloir « prendre de la masse ». La bonne question n'est pas là. Ce qui détermine ta détente, c'est le rapport entre la force que tu produis et le poids que tu dois accélérer. Prendre 5 kg n'aide que si ta force monte plus vite que ces 5 kg. Sinon tu viens de t'ajouter du lest.</p>
+      <p>Les jumpers d'élite ne sont pas légers, ils sont massifs — mais leur rapport force/poids est exceptionnel. C'est le rapport qui est la cible, pas la balance dans un sens ou dans l'autre.</p>
+      <h4>La règle de décision</h4>
+      <ul class="tight">
+        <li>Si ton ratio squat/poids est <b>sous 1,3</b> : prends du poids, mais lentement, en surveillant que le ratio monte quand même.</li>
+        <li>Si ton ratio est <b>au-dessus de 1,5</b> : la prise de masse peut aider à franchir un plafond de force, mais ce n'est plus prioritaire.</li>
+        <li>Dans tous les cas : si après six semaines ton ratio a baissé, la prise de poids était trop rapide. Tu stabilises.</li>
+      </ul>
+      <h4>Le rythme qui marche</h4>
+      <ul class="tight">
+        <li><b>0,25 à 0,5 % du poids de corps par semaine</b> au maximum, <span id="corps-gain">selon ton poids</span>. Plus vite, c'est surtout du gras.</li>
+        <li><b>1,6 à 2,2 g de protéines par kilo</b>, <span id="corps-prot">selon ton poids</span>. C'est le levier le plus fiable.</li>
+        <li>Surplus calorique modéré, de l'ordre de 200 à 300 kcal par jour. Un gros surplus n'accélère pas le muscle, il accélère le reste.</li>
+        <li>Pèse-toi dans les mêmes conditions et regarde la moyenne sur la semaine, jamais un chiffre isolé.</li>
+      </ul>
+      <p style="margin-top:12px">Et retest ton ratio toutes les quatre semaines. C'est lui l'arbitre, pas le miroir.</p>
+    </div>
+    <div class="card">
+      <h3>Récupération</h3>
+      <p class="meta">Le facteur que personne ne programme</p>
+      <ul class="tight">
+        <li><b>Sommeil</b> — c'est le levier de récupération le plus puissant et le moins cher. En dessous de sept heures régulières, une partie de ton programme est gaspillée.</li>
+        <li><b>48 à 72 h</b> entre deux séances qui sollicitent la même qualité. Deux séances de pliométrie lourde à un jour d'intervalle, c'est une blessure programmée.</li>
+        <li><b>Signaux de surcharge</b> — détente en baisse au test du jour, temps de contact qui s'allonge, sommeil dégradé, motivation en berne. Deux signaux ensemble : tu allèges une semaine.</li>
+        <li>Un test de saut rapide en début de séance est un bon indicateur de fraîcheur nerveuse : si tu es à plus de 10 % sous ta référence, la séance lourde du jour n'aura pas le rendement prévu.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ GENOU ══ -->
+  <section class="panel" id="p-genou" role="tabpanel" aria-labelledby="t-genou">
+    <div class="card">
+      <h3>Contrôle avant séance</h3>
+      <p class="meta">Squat unipodal sur plan incliné</p>
+      <p>Descente lente sur une jambe, pied sur une pente à 25°. Note la douleur sous la rotule de 0 à 10 — c'est le meilleur indicateur quotidien de la façon dont ton tendon encaisse la charge.</p>
+      <input type="range" id="pain" min="0" max="10" value="0" aria-label="Niveau de douleur de 0 à 10">
+      <div class="pain-out"><span id="painval">0</span><span style="font-size:15px;color:var(--ink-soft)"> / 10</span></div>
+      <div class="flag ok" id="painflag"><b>Feu vert</b>Séance normale. Continue à monter le volume par paliers.</div>
+    </div>
+    <div class="card">
+      <h3>La règle des 20 %</h3>
+      <p class="meta">Montée en charge</p>
+      <p>La tendinopathie rotulienne arrive presque toujours après une hausse brutale du volume de sauts. Jusqu'à un athlète d'élite sur cinq y passe au cours de sa carrière, et le basket est en tête de liste.</p>
+      <ul class="tight">
+        <li>Pas plus de 20 % de contacts en plus d'une semaine sur l'autre — le plan des trois blocs respecte cette pente.</li>
+        <li>Isométries quadriceps à chaque séance de force : 5 × 45 s.</li>
+        <li>Le repos complet n'est pas la solution : un tendon totalement déchargé perd sa capacité de charge. On réduit, on ne supprime pas.</li>
+        <li>Douleur qui persiste plusieurs jours ou qui monte séance après séance : tu vois un kiné.</li>
+      </ul>
+      <h4>Si la douleur est déjà installée</h4>
+      <p>Les protocoles de charge progressive fonctionnent : isométries, excentrique, et travail lourd et lent se valent globalement en efficacité. Le point commun, c'est la charge maintenue et progressive, pas l'arrêt. Le suivi se fait avec le test du squat unipodal ci-dessus, quotidiennement.</p>
+    </div>
+  </section>
+
+  <!-- ══ TESTS ══ -->
+  <section class="panel" id="p-tests" role="tabpanel" aria-labelledby="t-tests">
+    <div class="card">
+      <h3>Batterie complète</h3>
+      <p class="meta">Fin de bloc — mêmes chaussures, même sol, même échauffement</p>
+      <table class="log">
+        <thead><tr><th>Test</th><th>Valeur</th></tr></thead>
+        <tbody>
+          <tr><td>Squat jump</td><td><input type="text" inputmode="decimal" placeholder="cm"></td></tr>
+          <tr><td>CMJ sans bras</td><td><input type="text" inputmode="decimal" placeholder="cm"></td></tr>
+          <tr><td>CMJ bras libres</td><td><input type="text" inputmode="decimal" placeholder="cm"></td></tr>
+          <tr><td>Détente avec élan</td><td><input type="text" inputmode="decimal" placeholder="cm"></td></tr>
+          <tr><td>Drop jump — hauteur</td><td><input type="text" inputmode="decimal" placeholder="cm"></td></tr>
+          <tr><td>Drop jump — contact</td><td><input type="text" inputmode="decimal" placeholder="ms"></td></tr>
+          <tr><td>Sprint 10 m</td><td><input type="text" inputmode="decimal" placeholder="s"></td></tr>
+          <tr><td>Sprint 15 m</td><td><input type="text" inputmode="decimal" placeholder="s"></td></tr>
+          <tr><td>505 droite</td><td><input type="text" inputmode="decimal" placeholder="s"></td></tr>
+          <tr><td>505 gauche</td><td><input type="text" inputmode="decimal" placeholder="s"></td></tr>
+          <tr><td>Squat 1RM</td><td><input type="text" inputmode="decimal" placeholder="kg"></td></tr>
+          <tr><td>Poids de corps</td><td><input type="text" inputmode="decimal" placeholder="kg"></td></tr>
+        </tbody>
+      </table>
+      <h4>Protocole</h4>
+      <p>Jour de repos la veille, test en début de séance après échauffement complet, trois essais par test, on retient le meilleur. Le squat 1RM se teste sur une séance séparée, jamais le même jour que les sauts.</p>
+    </div>
+    <div class="card">
+      <h3>À quoi t'attendre</h3>
+      <p class="meta">Ordres de grandeur réels</p>
+      <p>La pliométrie seule fait gagner autour de 8 % sur le CMJ et environ 5 % sur le squat jump. Le travail de force avec charges fait mieux dans les méta-analyses récentes, et la combinaison des deux fait mieux que chacun isolément. Bonne nouvelle pour toi : les athlètes les plus expérimentés obtiennent des gains supérieurs en pliométrie, pas inférieurs.</p>
+      <p>Sur un cycle de douze semaines bien conduit, quelques centimètres. Sur trois cycles enchaînés en un an, un vrai saut de niveau. Les programmes qui promettent le contraire vendent quelque chose.</p>
+    </div>
+  </section>
+
+  <!-- ══ TIR ══ -->
+  <section class="panel" id="p-tir" role="tabpanel" aria-labelledby="t-tir">
+    <div class="card">
+      <h3>La mécanique de tir</h3>
+      <p class="meta">B.E.E.F. — et ce que l'acronyme simplifie</p>
+      <p>Presque tous les entraîneurs enseignent B.E.E.F. : Balance, Eyes, Elbow, Follow-through. C'est une bonne liste de contrôle, à condition de savoir où elle ment un peu.</p>
+      <h4>Balance — l'équilibre</h4>
+      <p>Pieds largeur d'épaules, le pied du côté du tir légèrement devant, genoux fléchis, poids réparti. Les pieds, les hanches et les épaules forment une ligne vers le cercle. Test simple : mets-toi en position et fais-toi pousser légèrement par un partenaire — si tu tiens, ta base est bonne.</p>
+      <h4>Eyes — le regard</h4>
+      <p>Fixe une cible précise et unique : l'avant de l'arceau ou le fond, mais toujours la même. L'erreur classique est de suivre le ballon des yeux après le lâcher. Le regard reste sur la cible.</p>
+      <h4>Elbow — le coude, et la nuance</h4>
+      <p>On dit partout que le coude doit être exactement sous le ballon, formant un L. C'est une simplification utile pour un débutant, mais regarde les meilleurs shooteurs actuels : leur coude n'est presque jamais parfaitement sous le ballon. La cause profonde n'est pas le coude, c'est la position de la main. Si le ballon est bien centré sur la main de tir, le coude s'aligne naturellement — pas forcément à la verticale parfaite. Force un coude à 90° et tu verras ton épaule plonger et le geste devenir inconfortable.</p>
+      <p>Retiens plutôt : main centrée derrière le ballon, coude qui ne part pas en aile de poulet vers l'extérieur.</p>
+      <h4>Follow-through — l'accompagnement</h4>
+      <p>Le poignet claque vers le bas, les doigts pointent le cercle, la main finit haute comme si tu attrapais quelque chose en haut d'un placard. Tiens la position jusqu'à ce que le ballon touche l'arceau — c'est ce qui te permet de t'auto-corriger. Les deux derniers doigts à quitter le ballon sont l'index et le majeur.</p>
+    </div>
+
+    <div class="card">
+      <h3>Le shot pocket</h3>
+      <p class="meta">Là où le tir commence</p>
+      <p>C'est le point où tu amènes le ballon avant de monter — en général vers le bas de la poitrine, légèrement du côté de la main de tir. Chacun a le sien. Ce qui compte n'est pas sa position exacte mais sa <b>constance</b> : à chaque réception, le ballon revient au même endroit avant de monter.</p>
+      <p>Ne centre pas le ballon devant ton visage : ça fait partir le coude sur le côté et ça peut faire tourner le poignet, ce qui donne un effet latéral au ballon.</p>
+      <h4>La main faible</h4>
+      <p>Elle est un guide, rien d'autre. Elle se place sur le côté du ballon, jamais devant, et elle quitte le ballon <b>avant</b> la main de tir. Si ton pouce faible pousse le ballon au moment du lâcher, tes tirs partent systématiquement de travers. C'est l'un des défauts les plus fréquents et l'un des plus faciles à corriger.</p>
+    </div>
+
+    <div class="card">
+      <h3>Comment travailler son tir</h3>
+      <p class="meta">Form shooting — la base de tout</p>
+      <p>Place-toi à un mètre du cercle. Tire à une main, sans la main guide, en te concentrant uniquement sur la mécanique. Tu ne recules de soixante centimètres que lorsque tu as mis dix tirs d'affilée avec une forme propre au poste précédent.</p>
+      <p>C'est lent, c'est ingrat, et c'est ce qui sépare les joueurs qui gagnent de la distance chaque année de ceux qui plafonnent. Ceux qui brûlent les étapes et reculent trop vite stagnent à la mi-saison.</p>
+      <h4>Progression sur une séance</h4>
+      <ol class="tight">
+        <li><b>Form shooting</b> — 25 à 50 tirs près du cercle, à une main, mécanique pure.</li>
+        <li><b>Cinq postes</b> — deux corners, deux ailes, sommet de la raquette. 5 à 10 tirs par poste.</li>
+        <li><b>Tir en sortie de dribble</b> — un dribble puis pull-up du côté fort, puis step-back, puis crossover.</li>
+        <li><b>Sous pression</b> — avec un défenseur qui vient contester, ou un chrono, ou un défi de score.</li>
+        <li><b>Lancers francs</b> — 20 à 25 par jour, toujours avec la même routine avant le tir.</li>
+      </ol>
+      <h4>Repères chiffrés</h4>
+      <ul class="tight">
+        <li>Lancers francs : viser 70 % et plus.</li>
+        <li>Trois points de corner : viser 40 %.</li>
+        <li>Écart entre tes lancers francs à froid et en fin de séance : moins de 10 points. Au-delà, c'est ta condition physique qui lâche avant ta technique.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Les défauts qui coûtent le plus</h3>
+      <p class="meta">À corriger un à la fois</p>
+      <ul class="tight errors">
+        <li>Pousser le ballon avec le bras au lieu de claquer le poignet.</li>
+        <li>Le coude qui part en aile de poulet vers l'extérieur.</li>
+        <li>La main guide qui pousse au lieu d'accompagner.</li>
+        <li>Les jambes qui s'étendent trop tôt, avant le lâcher — le tir devient un lancer de bras.</li>
+        <li>Le regard qui suit le ballon.</li>
+        <li>Un shot pocket différent à chaque tir.</li>
+      </ul>
+      <p style="margin-top:12px">Ne corrige jamais deux défauts en même temps. Un seul, pendant deux semaines, jusqu'à ce qu'il disparaisse sans y penser.</p>
+    </div>
+  </section>
+
+  <!-- ══ DRIBBLE ══ -->
+  <section class="panel" id="p-dribble" role="tabpanel" aria-labelledby="t-dribble">
+    <div class="card">
+      <h3>Les fondamentaux</h3>
+      <p class="meta">Ce qui ne change jamais</p>
+      <ul class="tight">
+        <li><b>Bout des doigts, pas la paume.</b> Le contact se fait avec les coussinets des doigts. La paume tue le contrôle et la vitesse de réaction.</li>
+        <li><b>Bas et fort.</b> Sous pression, le ballon ne monte pas au-dessus de la hanche. Plus le dribble est bas, moins le défenseur a de temps pour l'intercepter.</li>
+        <li><b>Tête haute.</b> Si tu regardes le ballon, tu ne vois ni le défenseur, ni tes coéquipiers, ni l'aide qui arrive. C'est ce qui distingue un dribbleur d'un joueur.</li>
+        <li><b>Le bras libre protège.</b> Il fait barrière entre le ballon et le défenseur, sans pousser.</li>
+        <li><b>Main faible : la moitié du travail.</b> Un joueur qui ne va que d'un côté est défendu par n'importe qui d'un peu attentif.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Le changement de rythme bat le changement de direction</h3>
+      <p class="meta">Le point que la plupart des joueurs ratent</p>
+      <p>La plupart des amateurs travaillent leurs gestes — crossover, entre les jambes, dans le dos — et négligent ce qui fait réellement passer un défenseur : le changement de vitesse. Un crossover à vitesse constante ne bat personne. Une hésitation suivie d'une accélération franche bat presque tout le monde.</p>
+      <p>La logique est la même que dans l'onglet Appuis : ce qui crée l'avantage, c'est ta capacité à décélérer brutalement puis à réaccélérer. Ton dribble n'est que l'habillage de cette qualité physique. Si ton changement de direction est lent, aucun geste de main ne le compensera.</p>
+      <h4>La panoplie utile</h4>
+      <ul class="tight">
+        <li><b>Crossover</b> — bas et rapide, devant les genoux, pas devant la poitrine.</li>
+        <li><b>Entre les jambes</b> — plus sûr sous pression, le corps protège le ballon.</li>
+        <li><b>Dans le dos</b> — quand le défenseur est en surprotection d'un côté.</li>
+        <li><b>Hésitation</b> — ralentir, redresser le buste, puis repartir. Le geste le plus rentable du lot.</li>
+        <li><b>In-and-out</b> — feinte de crossover sans lâcher le ballon.</li>
+        <li><b>Step-back</b> — pour créer l'espace de tir quand la pénétration est fermée.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Séance de maniement</h3>
+      <p class="meta">15 à 20 minutes, à faire souvent</p>
+      <ol class="tight">
+        <li><b>Deux ballons</b> — dribbles simultanés, puis alternés, puis un haut un bas. Rien ne développe la main faible aussi vite.</li>
+        <li><b>Stationnaire</b> — 30 s par geste, main droite puis gauche, sans regarder le ballon.</li>
+        <li><b>Parcours de plots</b> — un geste différent à chaque plot, en gardant la vitesse.</li>
+        <li><b>Un dribble, une attaque</b> — depuis la ligne à trois points, un seul dribble pour arriver au shot pocket. Ça force l'efficacité.</li>
+        <li><b>1 contre 1 sous contrainte</b> — trois dribbles maximum pour marquer.</li>
+      </ol>
+      <p style="margin-top:12px">Fais-le avec un partenaire qui te crie des chiffres à compter : si tu ne peux pas les lire, tu regardes ton ballon.</p>
+    </div>
+  </section>
+
+  <!-- ══ PASSE ══ -->
+  <section class="panel" id="p-passe" role="tabpanel" aria-labelledby="t-passe">
+    <div class="card">
+      <h3>Les passes et leur usage</h3>
+      <p class="meta">Chacune a une situation</p>
+      <ul class="tight">
+        <li><b>Passe à deux mains devant la poitrine</b> — la plus rapide et la plus précise. Par défaut, quand la ligne est libre.</li>
+        <li><b>Passe à terre</b> — contre une défense qui a les mains hautes, et pour servir un intérieur. Le rebond doit se faire aux deux tiers de la distance, pas au milieu : trop court, elle est lente et facile à intercepter.</li>
+        <li><b>Passe au-dessus de la tête</b> — pour franchir une défense agressive, pour la relance après rebond, et pour servir un poste haut.</li>
+        <li><b>Passe à une main poussée</b> — la plus utile en situation réelle, parce qu'elle part vite et qu'elle peut contourner un défenseur.</li>
+        <li><b>Passe de baseball</b> — la longue, pour la contre-attaque.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Les principes</h3>
+      <p class="meta">Ce qui fait la différence entre une passe et une perte de balle</p>
+      <ul class="tight">
+        <li><b>Passe loin du défenseur, vers la main cible.</b> Le receveur tend une main : c'est là que le ballon va, pas au centre de son corps.</li>
+        <li><b>Fais un pas dans ta passe.</b> La puissance vient des jambes et du transfert de poids, pas des bras.</li>
+        <li><b>Ne télégraphie pas.</b> Regarder fixement son receveur pendant deux secondes avant de servir, c'est offrir l'interception. Sers-toi de ton regard pour déplacer la défense.</li>
+        <li><b>Passe là où le joueur va être</b>, pas là où il est. Une passe correcte sur un coéquipier lancé est une passe en avance.</li>
+        <li><b>Ne saute jamais pour passer</b> sans savoir où tu vas servir. C'est la perte de balle la plus classique du basket amateur.</li>
+        <li><b>Évite de passer devant ton propre corps</b> sous pression : le défenseur n'a qu'à tendre la main.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Travailler ses passes</h3>
+      <p class="meta">Ça se travaille, contrairement à ce qu'on croit</p>
+      <ol class="tight">
+        <li><b>Passes au mur</b> — 100 répétitions, en alternant les types, en visant une cible dessinée à la craie.</li>
+        <li><b>Passes à deux avec défenseur passif</b> — le défenseur bouge les bras, tu choisis le type de passe adapté.</li>
+        <li><b>Trois hommes en travers du terrain</b> — le classique, pour la passe en mouvement.</li>
+        <li><b>Deux contre un</b> — le meilleur exercice de lecture : il n'y a jamais de bonne réponse unique.</li>
+        <li><b>Passe après pénétration</b> — tu attaques, l'aide arrive, tu ressors. C'est la situation la plus fréquente en match et la moins travaillée.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══ ÉCRANS ══ -->
+  <section class="panel" id="p-ecrans" role="tabpanel" aria-labelledby="t-ecrans">
+    <div class="card">
+      <h3>Poser un écran</h3>
+      <p class="meta">La compétence la moins enseignée du basket</p>
+      <p>Beaucoup de joueurs croient que poser des écrans est le travail des intérieurs, et que quand on pose un écran « l'action n'est pas pour soi ». C'est exactement l'inverse : dans les meilleures actions, ce sont souvent les shooteurs qui posent les écrans, et c'est très souvent le poseur d'écran qui se retrouve démarqué.</p>
+      <h4>Les quatre exigences</h4>
+      <ol class="tight">
+        <li><b>Le contact.</b> Sans contact avec le défenseur, il contourne simplement l'écran et ne perd rien. C'est l'erreur numéro un.</li>
+        <li><b>La base.</b> Pieds largeur d'épaules ou plus, genoux légèrement fléchis, bras repliés contre le corps. Si on peut te déséquilibrer, ton écran ne sert à rien.</li>
+        <li><b>L'immobilité.</b> Tu dois être arrêté <b>avant</b> que ton coéquipier ne bouge, et tu ne bouges plus pendant une bonne seconde. Arriver en sautant sur le défenseur, c'est une faute offensive.</li>
+        <li><b>L'angle.</b> Le plus négligé, et le plus déterminant.</li>
+      </ol>
+      <h4>L'angle, précisément</h4>
+      <p>Sur un écran porteur, pose-le sur la <b>hanche arrière</b> du défenseur, pas de face. Un écran posé pile sur la hanche laisse le défenseur glisser dessous sans effort.</p>
+      <p>Sur un écran non-porteur, ton dos doit pointer dans la direction où tu veux que ton coéquipier aille. C'est la règle qui rend l'écran efficace dans la quasi-totalité des cas.</p>
+      <p>Trois erreurs d'angle courantes : l'écran trop haut, qui laisse le défenseur passer derrière et rester sur son homme ; l'écran trop bas, que le défenseur franchit par-dessus ; et l'absence de contact.</p>
+    </div>
+
+    <div class="card">
+      <h3>Utiliser un écran</h3>
+      <p class="meta">La moitié du travail, et elle t'incombe</p>
+      <ul class="tight">
+        <li><b>Sois patient.</b> Attends que l'écran soit posé. Partir trop tôt donne un écran raté et souvent une faute offensive sifflée sur ton coéquipier.</li>
+        <li><b>Frotte l'épaule.</b> Passe collé au poseur, épaule contre épaule. Un joueur qui s'écarte de l'écran laisse à son défenseur l'espace de revenir, et l'action est gâchée.</li>
+        <li><b>Prépare ton défenseur.</b> Un pas dans la direction opposée avant de revenir vers l'écran, et le défenseur est déjà en retard.</li>
+        <li><b>C'est la défense qui décide.</b> Ta lecture n'est jamais prédéterminée.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Sceller et rouler</h3>
+      <p class="meta">Là où le poseur marque</p>
+      <p>Après le passage de ton coéquipier, tu ne restes pas planté. Un poseur immobile après son écran annule le deux contre un qu'il vient de créer.</p>
+      <p>Tu pivotes en arrière pour <b>sceller</b> le défenseur — c'est-à-dire te placer entre lui et le panier — puis tu roules vers le cercle. Point technique important : le pivot se fait <b>vers</b> le porteur, jamais en lui tournant le dos, sinon tu perds le ballon des yeux au moment où il pourrait te servir.</p>
+      <h4>Les lectures</h4>
+      <ul class="tight">
+        <li><b>La défense change (switch)</b> — tu roules, et il y a souvent un déséquilibre de taille à exploiter, dans un sens ou dans l'autre.</li>
+        <li><b>Le défenseur passe dessous</b> — le porteur tire, ou toi tu ressors pour le tir extérieur.</li>
+        <li><b>Le défenseur passe dessus</b> — le porteur tourne le coin, tu roules au cercle.</li>
+        <li><b>Le défenseur du poseur monte aider (show)</b> — tu coupes immédiatement au panier, tu ne finis même pas l'écran.</li>
+        <li><b>La défense prend à deux (trap)</b> — tu fais un roll court au milieu du terrain, et ton équipe se retrouve à quatre contre trois.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Les types d'écrans</h3>
+      <p class="meta">Vocabulaire de vestiaire</p>
+      <ul class="tight">
+        <li><b>Écran porteur (ball screen)</b> — sur le défenseur du porteur de balle. La base du pick and roll.</li>
+        <li><b>Down screen ou pindown</b> — posé vers la ligne de fond pour libérer un shooteur qui remonte.</li>
+        <li><b>Back screen</b> — posé dans le dos du défenseur, qui ne le voit pas venir. Souvent un panier facile.</li>
+        <li><b>Flare screen</b> — le coéquipier s'écarte vers l'extérieur, loin du ballon, pour un tir extérieur.</li>
+        <li><b>Cross screen</b> — posé horizontalement dans la raquette, pour libérer un intérieur.</li>
+        <li><b>Drag screen</b> — posé à la volée en contre-attaque, pendant que la défense se replace.</li>
+        <li><b>Double écran</b> — deux joueurs épaule contre épaule, un mur.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Écran illégal</h3>
+      <p class="meta">Ce qui te vaut une faute</p>
+      <ul class="tight errors">
+        <li>Bouger au moment du contact, même de quelques centimètres.</li>
+        <li>Sortir une hanche, un genou ou un coude au dernier moment.</li>
+        <li>Ne pas laisser au défenseur une distance raisonnable pour t'éviter, quand tu te places dans son angle mort.</li>
+        <li>S'appuyer ou pousser après le contact.</li>
+      </ul>
+      <p style="margin-top:12px">Les bras repliés contre le corps servent aussi à te protéger : c'est une position de contact, tu vas être percuté.</p>
+    </div>
+  </section>
+
+  <!-- ══ DÉFENSE ══ -->
+  <section class="panel" id="p-defense" role="tabpanel" aria-labelledby="t-defense">
+    <div class="card">
+      <h3>La position défensive</h3>
+      <p class="meta">Et ce qu'on raconte de trop à son sujet</p>
+      <p>Hanches basses, poitrine haute, base large, poids sur l'avant des pieds, mains actives. Ça, c'est la base.</p>
+      <p>Nuance utile : la hauteur et la largeur exactes de la position sont des préférences individuelles. Un grand intérieur ne descendra jamais aussi bas qu'un meneur, et ce n'est pas un défaut — c'est de l'anatomie. Beaucoup de « fondamentaux » enseignés sur la position sont en réalité sans conséquence. Ce qui compte vraiment : la capacité à pousser dans le sol, l'ouverture de la hanche de la jambe qui ne pousse pas, et l'agressivité dans l'anticipation.</p>
+      <h4>Où regarder</h4>
+      <p>Le bassin de ton adversaire. Ni le ballon, ni ses yeux, ni ses épaules — tout ça ment. Le bassin, non.</p>
+      <h4>Le déplacement</h4>
+      <ul class="tight">
+        <li>Pas chassés tant que tu es devant.</li>
+        <li>Drop step pour ouvrir quand il attaque une ligne.</li>
+        <li>Quand tu es battu : tu tournes et tu cours. Ne croise jamais les pieds en essayant de rester en glissement, tu perds deux mètres.</li>
+        <li>Assieds-toi sur une hanche : oriente-le vers ton aide, ou vers sa main faible.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Le closeout</h3>
+      <p class="meta">Le geste défensif le plus important, et le plus mal fait</p>
+      <p>Un ancien assistant des Bulls le disait sans détour : l'aspect le plus important de la défense individuelle, c'est le closeout. Et pour cause — sur chaque passe adverse en demi-terrain, il devrait y en avoir un. Ça représente entre cent et deux cent cinquante closeouts par match.</p>
+      <h4>La technique</h4>
+      <ol class="tight">
+        <li>Tu pars <b>pendant que le ballon est en l'air</b>, pas quand il est capté.</li>
+        <li>Les premiers appuis sont des foulées explosives, en position basse.</li>
+        <li>Les derniers appuis deviennent courts et hachés pour t'arrêter en équilibre.</li>
+        <li>Main intérieure haute pour contester le tir, main extérieure basse pour gêner la passe à terre vers le poste.</li>
+        <li>Tu restes bas. Tu ne sautes pas.</li>
+      </ol>
+      <h4>Pourquoi voler sur le tireur est une catastrophe</h4>
+      <p>Trois raisons : une feinte de tir te met dans le vent, tu risques la faute sur un tireur à trois points, et si le tir part tu n'es plus en position de prendre le rebond. Un closeout raté annule tout le travail défensif de tes coéquipiers.</p>
+      <h4>Adapter la distance</h4>
+      <ul class="tight">
+        <li><b>Contre un bon shooteur</b> — closeout appuyé, main haute, tu acceptes le risque de la pénétration et tu fais confiance à l'aide.</li>
+        <li><b>Contre un pénétrant ou un mauvais shooteur</b> — closeout court, tu t'arrêtes à mi-distance, tu te poses et tu lui laisses le tir.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>La défense collective</h3>
+      <p class="meta">L'aide et les rotations</p>
+      <ul class="tight">
+        <li><b>L'aide vient du côté faible.</b> Quand le porteur pénètre, c'est le défenseur le plus bas du côté opposé qui vient couper la ligne.</li>
+        <li><b>La rotation suit.</b> Dès que l'aide part, les autres se décalent en chaîne pour couvrir le joueur laissé libre. Le closeout suivant appartient à celui qui a tourné.</li>
+        <li><b>Le retard n'est pas toujours celui qu'on croit.</b> Quand une rotation est en retard, ce n'est souvent pas le dernier défenseur qui est lent : ce sont les joueurs côté ballon qui ne sont pas rentrés assez vite en position d'aide.</li>
+        <li><b>Parle tôt.</b> Un vocabulaire de trois mots suffit : ballon, aide, écran, change. Annoncer une action avant qu'elle arrive vaut mieux que la commenter après.</li>
+      </ul>
+      <h4>Défendre les écrans</h4>
+      <ul class="tight">
+        <li><b>Passer dessus</b> contre un bon shooteur.</li>
+        <li><b>Passer dessous</b> contre un joueur qui ne tire pas.</li>
+        <li><b>Changer</b> quand les gabarits le permettent — et l'annoncer à voix haute.</li>
+        <li><b>Hedge</b> : le défenseur du poseur montre brièvement puis récupère son homme.</li>
+      </ul>
+      <p style="margin-top:12px">Le principe qui prime sur tous les autres : la possession ne se termine pas quand le tir part. Elle se termine quand quelqu'un a le rebond.</p>
+    </div>
+
+    <div class="card">
+      <h3>Séance défensive individuelle</h3>
+      <p class="meta">Deux à trois fois 15 minutes par semaine</p>
+      <ul class="tight">
+        <li><b>Tenue de position</b> — 3 × 30 s en position basse, sans bouger.</li>
+        <li><b>Glissements en zigzag</b> — 5 allers-retours sur la largeur.</li>
+        <li><b>Closeouts</b> — 10 répétitions, en soignant la transition sprint puis appuis hachés.</li>
+        <li><b>Miroir avec partenaire</b> — il bouge, tu restes devant, sans ballon.</li>
+        <li><b>1 contre 1 depuis le coude</b> — 5 répétitions.</li>
+      </ul>
+      <p style="margin-top:12px">La régularité compte plus que l'intensité : deux séances courtes par semaine, toutes les semaines, produisent un bien meilleur défenseur qu'une grosse séance par mois.</p>
+    </div>
+  </section>
+
+  <!-- ══ REBOND ══ -->
+  <section class="panel" id="p-rebond" role="tabpanel" aria-labelledby="t-rebond">
+    <div class="card">
+      <h3>Le box out</h3>
+      <p class="meta">Trouver, frapper, sceller, aller chercher</p>
+      <p>Défensivement, empêcher l'adversaire de prendre le rebond compte autant que de le prendre soi-même. Et ça ne s'improvise pas au moment où le ballon tombe : ça se joue pendant le temps de vol du ballon.</p>
+      <ol class="tight">
+        <li><b>Localise ton adversaire</b> dès que le tir part. Pas le ballon — l'homme.</li>
+        <li><b>Va au contact</b> et pivote pour te retrouver dos à lui, entre lui et le panier.</li>
+        <li><b>Scelle</b> en position basse et large, bras écartés pour occuper l'espace.</li>
+        <li><b>Va chercher le ballon.</b> Un box out qui ne se termine pas par une prise de rebond n'a servi à rien.</li>
+      </ol>
+      <h4>Rester légal</h4>
+      <p>Le contact est nécessaire et autorisé. Ce qui ne l'est pas : accrocher avec les bras vers l'arrière, agripper, ou repousser activement. Tu tiens ta position, bras écartés mais sans crocheter. Bien placé, c'est l'adversaire qui prendra la faute en te sautant dessus.</p>
+    </div>
+
+    <div class="card">
+      <h3>Les situations particulières</h3>
+      <p class="meta">Chacune a sa technique</p>
+      <ul class="tight">
+        <li><b>Le tireur</b> — c'est le rebondeur offensif le plus dangereux du terrain, parce qu'il sait où va son ballon dès qu'il quitte sa main. Après ton closeout, tu restes bas et tu le boxes. C'est l'oubli le plus coûteux du basket amateur.</li>
+        <li><b>Côté faible</b> — tu es en position d'aide, loin de ton homme. Il faut donc partir le localiser <b>pendant le vol du ballon</b> pour arriver au contact à temps. Si ton adversaire ne monte pas au rebond, tu te retournes et tu prends le ballon directement.</li>
+        <li><b>Sur un tir à trois points</b> — le ballon revient long et souvent à l'opposé. Ne colle pas au panier.</li>
+        <li><b>Au rebond offensif</b> — tu contournes le box out par un pas croisé ou un mouvement d'épaule, du côté où le défenseur est le plus faible. Le premier qui bouge gagne en général la position.</li>
+      </ul>
+      <h4>Une fois le ballon dans les mains</h4>
+      <ul class="tight">
+        <li>Deux mains, toujours. Un rebond capté à une main se perd.</li>
+        <li>Ramène le ballon sous le menton, coudes sortis.</li>
+        <li>Pivote vers l'extérieur, jamais vers l'intérieur de la raquette.</li>
+        <li>Cherche la passe de relance immédiatement : le rebond défensif est le début de ta contre-attaque.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Le lien avec ta préparation physique</h3>
+      <p class="meta">Ce n'est pas un hasard si les deux sont sur le même site</p>
+      <p>Le rebond est l'endroit où ton travail de détente se convertit le plus directement en points. Mais avec une nuance : au rebond, c'est rarement le plus haut sauteur qui gagne, c'est celui qui prend la position et qui saute <b>au bon moment</b>, souvent depuis un appui déséquilibré.</p>
+      <p>Ce qui compte donc autant que ta détente sèche : ta force de gainage pour tenir le contact, ta capacité à sauter plusieurs fois d'affilée sans perdre de hauteur, et ta détente à une jambe depuis un appui non préparé. C'est pourquoi le plan comporte des sauts unipodaux et du travail excentrique, pas seulement des squats jumps.</p>
+    </div>
+  </section>
+
+  <p class="foot">Rien n'est enregistré : les cases cochées et les valeurs saisies disparaissent à la fermeture. Note tes tests ailleurs. Aide-mémoire d'entraînement, pas un avis médical — une douleur qui s'installe se fait examiner.</p>
+</div>
+
+<div class="veil" id="veil">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <button class="close" type="button" id="auth-close" aria-label="Fermer">&times;</button>
+    <h3 id="auth-title">Connexion</h3>
+    <p class="meta" id="auth-sub">Retrouve ton profil</p>
+    <label for="a-name" id="a-name-l">Prénom</label>
+    <input id="a-name" type="text" autocomplete="off">
+    <label for="a-mail">Identifiant ou e-mail</label>
+    <input id="a-mail" type="text" autocomplete="username" inputmode="email">
+    <label for="a-pass">Mot de passe</label>
+    <input id="a-pass" type="password" autocomplete="current-password">
+    <p class="err" id="a-err"></p>
+    <button class="cta" type="button" id="a-go" style="width:100%;margin-top:2px">Se connecter</button>
+    <button class="swap" type="button" id="a-swap">Pas encore de compte ? Créer un compte</button>
+    <div class="notice">
+      <b>À lire avant de choisir un mot de passe.</b> Ces comptes sont stockés dans ce navigateur, sur cet appareil. Ils servent à séparer les profils de plusieurs joueurs qui partagent le même écran — pas à protéger des données. N'importe qui ayant accès à cet appareil peut lire ce qui est enregistré. N'utilise donc jamais ici un mot de passe que tu utilises ailleurs.
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var INK="var(--ink)",BLUE="var(--line)",RED="var(--sienna)";
+
+/* ═══ Silhouettes ═══ */
+function seg(a,b,w,c,o){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+
+  '" stroke="'+(c||INK)+'" stroke-width="'+(w||5)+'" stroke-linecap="round"'+(o?' opacity="'+o+'"':'')+'/>';}
+function fig(p){
+  var s='<line x1="4" y1="128" x2="116" y2="128" stroke="'+INK+'" stroke-width="1.5" opacity=".3"/>';
+  if(p.props) s+=p.props;
+  if(p.k2){s+=seg(p.hip,p.k2,4.5,INK,.35)+seg(p.k2,p.a2,4.5,INK,.35); if(p.t2) s+=seg(p.a2,p.t2,4,INK,.35);}
+  s+=seg(p.hip,p.k,5.5)+seg(p.k,p.a,5.5);
+  if(p.t) s+=seg(p.a,p.t,4.5);
+  s+=seg(p.n,p.hip,6);
+  if(p.e) s+=seg(p.n,p.e,4.5)+seg(p.e,p.hd,4.5);
+  s+='<circle cx="'+p.h[0]+'" cy="'+p.h[1]+'" r="8" fill="'+INK+'"/>';
+  if(p.bar) s+='<line x1="'+(p.bar[0]-22)+'" y1="'+p.bar[1]+'" x2="'+(p.bar[0]+22)+'" y2="'+p.bar[1]+
+    '" stroke="'+BLUE+'" stroke-width="4" stroke-linecap="round"/>'+
+    '<rect x="'+(p.bar[0]-26)+'" y="'+(p.bar[1]-7)+'" width="5" height="14" fill="'+BLUE+'" rx="1"/>'+
+    '<rect x="'+(p.bar[0]+21)+'" y="'+(p.bar[1]-7)+'" width="5" height="14" fill="'+BLUE+'" rx="1"/>';
+  if(p.marks) s+=p.marks;
+  return '<svg viewBox="0 0 120 140" role="img" aria-label="silhouette">'+s+'</svg>';
+}
+function dot(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+RED+'"/>';}
+function arrow(x1,y1,x2,y2){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+
+  '" stroke="'+BLUE+'" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="'+x2+'" cy="'+y2+'" r="3" fill="'+BLUE+'"/>';}
+function bench(x,y,w){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="6" fill="'+INK+'" opacity=".3" rx="1"/>';}
+function wall(x){return '<line x1="'+x+'" y1="20" x2="'+x+'" y2="128" stroke="'+INK+'" stroke-width="3" opacity=".3"/>';}
+
+/* ═══ Gestes ═══ */
+var MOVES=[
+{id:'rdl',name:'Soulevé de terre roumain',tag:'ischio-jambiers, fessiers',
+ intro:"Piège du nom : ce n'est pas un soulevé de terre classique. Le classique part du sol et ressemble à un squat. Le romain part debout et ne descend qu'à mi-tibia. Surtout, les genoux ne bougent quasiment pas — ce sont les hanches qui reculent. C'est une charnière, pas une flexion.",
+ frames:[{label:'Départ',p:{h:[54,24],n:[54,36],hip:[54,72],k:[54,98],a:[54,124],t:[64,126],e:[58,54],hd:[60,76],bar:[60,78]}},
+   {label:'Bas',p:{h:[80,44],n:[70,52],hip:[38,70],k:[46,98],a:[44,124],t:[54,126],e:[70,74],hd:[70,96],bar:[70,98],marks:arrow(34,66,20,66)}}],
+ steps:["Debout, barre contre le haut des cuisses, mains un peu plus larges que les épaules.",
+  "Fléchis très légèrement les genoux — et bloque-les là pour toute la série.",
+  "Pousse les fesses loin vers l'arrière, comme pour fermer une portière de voiture avec. Le buste descend en conséquence.",
+  "La barre glisse en contact avec la jambe pendant toute la descente.",
+  "Tu t'arrêtes quand le dos ne peut plus rester plat — souvent mi-tibia. Étirement franc à l'arrière des cuisses.",
+  "Remonte en serrant les fessiers et en poussant les hanches vers l'avant."],
+ cues:["Le dos forme une ligne droite des épaules aux hanches du début à la fin.",
+  "Ce sont les ischios qui freinent, pas le bas du dos. Si tu ne les sens pas, tu plies les genoux.",
+  "Plus les hanches partent en arrière, plus le mouvement est juste."],
+ errors:["Plier les genoux et transformer le mouvement en squat.",
+  "Laisser la barre s'éloigner des jambes — le bas du dos prend tout.",
+  "Arrondir le dos pour aller chercher le sol. L'amplitude se mérite."],
+ start:"Manche à balai vertical le long du dos, trois contacts maintenus : crâne, haut du dos, sacrum. Un contact qui se perd = dos arrondi."},
+{id:'squat',name:'Squat arrière',tag:'quadriceps, fessiers — l\'exercice central',
+ intro:"L'exercice qui pèse le plus lourd dans ta progression de détente, via le rapport force/poids.",
+ frames:[{label:'Départ',p:{h:[54,24],n:[54,36],hip:[54,72],k:[54,98],a:[54,124],t:[64,126],e:[46,46],hd:[42,38],bar:[54,38]}},
+   {label:'Bas',p:{h:[58,46],n:[54,56],hip:[38,88],k:[62,100],a:[52,124],t:[64,126],e:[46,66],hd:[42,58],bar:[54,58],
+     marks:'<line x1="38" y1="88" x2="62" y2="88" stroke="'+BLUE+'" stroke-width="2" stroke-dasharray="3 3"/>'}}],
+ steps:["Barre sur les trapèzes, jamais sur les vertèbres cervicales.",
+  "Pieds largeur d'épaules, pointes légèrement ouvertes.",
+  "Inspire, gonfle le ventre, serre les abdos comme avant un coup.",
+  "Descends hanches vers l'arrière et vers le bas, genoux dans la ligne des pieds.",
+  "Au moins jusqu'aux cuisses parallèles au sol.",
+  "Remonte en poussant le sol, sans que les fesses partent en premier."],
+ cues:["Genoux poussés vers l'extérieur pendant toute la descente.",
+  "Poids réparti sur tout le pied, talon compris.",
+  "Nuque dans l'alignement du dos."],
+ errors:["Talons qui décollent — mobilité de cheville. Chaussures à talon rigide ou cale.",
+  "Genoux qui rentrent à la remontée.",
+  "Dos qui s'arrondit en bas : tu dépasses ta mobilité."],
+ start:"Si tu reprends après une coupure, deux séances à 60 % pour réinstaller le geste avant de charger."},
+{id:'bulgare',name:'Split squat bulgare',tag:'unilatéral — quadriceps, fessiers',
+ intro:"Fente avec pied arrière surélevé. Au basket la plupart des appuis se font sur une jambe : l'unilatéral n'est pas un accessoire.",
+ frames:[{label:'Départ',p:{h:[52,26],n:[52,38],hip:[52,74],k:[50,100],a:[48,124],t:[58,126],k2:[70,92],a2:[86,104],e:[56,56],hd:[58,76],props:bench(78,104,34)}},
+   {label:'Bas',p:{h:[52,38],n:[52,50],hip:[52,86],k:[52,108],a:[48,124],t:[58,126],k2:[76,104],a2:[88,104],e:[56,68],hd:[58,88],props:bench(78,104,34),
+     marks:'<line x1="52" y1="86" x2="52" y2="108" stroke="'+BLUE+'" stroke-width="2" stroke-dasharray="3 3"/>'}}],
+ steps:["Dos à un banc, dessus du pied arrière posé dessus.",
+  "Pied avant assez loin pour que le tibia reste presque vertical en bas.",
+  "Descends verticalement : le genou arrière plonge, il ne part pas vers l'avant.",
+  "Cuisse avant parallèle au sol, puis remontée par le talon avant."],
+ cues:["Buste légèrement penché en avant : normal, et ça soulage le genou.",
+  "Tout le travail sur la jambe avant, l'arrière ne sert qu'à l'équilibre.",
+  "Commence par ton côté faible, même nombre de reps des deux côtés."],
+ errors:["Pied avant trop près du banc : le genou dépasse loin, le tendon rotulien prend tout.",
+  "Pousser sur la jambe arrière pour remonter.",
+  "Bascule latérale du buste : bassin instable, allège."],
+ start:"Charge en haltères plutôt qu'à la barre : l'équilibre est meilleur et le gainage travaille."},
+{id:'nordic',name:'Nordic curl',tag:'ischio-jambiers excentriques — le freinage',
+ intro:"À genoux, chevilles bloquées, tu tombes vers l'avant le plus lentement possible. L'exercice le plus direct pour la capacité de freinage, celle qui te rend vif en changement de direction.",
+ frames:[{label:'Départ',p:{h:[54,30],n:[54,42],hip:[54,78],k:[54,104],a:[74,116],t:[84,118],e:[46,58],hd:[42,70],
+   props:'<rect x="70" y="108" width="26" height="7" fill="'+INK+'" opacity=".3" rx="2"/>'}},
+   {label:'Descente',p:{h:[26,58],n:[36,62],hip:[58,80],k:[56,104],a:[76,116],t:[86,118],e:[30,76],hd:[26,88],
+     props:'<rect x="72" y="108" width="26" height="7" fill="'+INK+'" opacity=".3" rx="2"/>',marks:arrow(30,50,14,50)}}],
+ steps:["À genoux, chevilles bloquées par un partenaire ou sous une barre lestée.",
+  "Corps aligné des genoux aux épaules, fessiers serrés.",
+  "Descends vers l'avant le plus lentement possible en résistant.",
+  "Amortis avec les mains en fin de course et repousse-toi pour revenir."],
+ cues:["L'objectif est de gagner des degrés de contrôle chaque semaine, pas des répétitions.",
+  "Hanches ouvertes, aucune pliure au bassin.",
+  "Quatre répétitions propres valent mieux que dix approximatives."],
+ errors:["Plier aux hanches pour tricher.","Se laisser tomber au lieu de freiner.",
+  "En faire trop d'un coup : les courbatures d'ischios sont mémorables."],
+ start:"Élastique accroché en hauteur pour assister, ou banc placé devant pour réduire l'amplitude."},
+{id:'espagnol',name:'Squat espagnol & wall sit',tag:'isométrie — santé du tendon',
+ intro:"Deux positions tenues. Assurance contre la tendinopathie rotulienne, et souvent antalgiques quand la douleur est déjà là.",
+ frames:[{label:'Wall sit',p:{h:[46,44],n:[46,56],hip:[46,86],k:[76,86],a:[76,124],t:[86,126],e:[54,70],hd:[64,80],props:wall(34)}},
+   {label:'Squat espagnol',p:{h:[54,40],n:[54,52],hip:[52,84],k:[56,104],a:[54,124],t:[64,126],e:[62,66],hd:[70,76],
+     props:'<line x1="56" y1="104" x2="104" y2="104" stroke="'+RED+'" stroke-width="3"/><line x1="102" y1="94" x2="102" y2="114" stroke="'+INK+'" stroke-width="3" opacity=".3"/>'}}],
+ steps:["Wall sit : dos au mur, glisse jusqu'aux cuisses parallèles, genoux à 90°.",
+  "Squat espagnol : gros élastique derrière les genoux, accroché à un point fixe bas. Il te tire en arrière, ce qui garde les tibias verticaux et le buste droit.",
+  "Dans les deux cas : 5 × 45 s, 1 à 2 min de récupération."],
+ cues:["Contracte volontairement les cuisses au lieu de subir la position.",
+  "Le squat espagnol charge le tendon en épargnant l'articulation : à privilégier si tu as mal.",
+  "En fin de séance de force, ou en séance autonome les jours de repos."],
+ errors:["Descendre trop bas et ne tenir que 15 s.","Retenir sa respiration."],
+ start:"Si 45 s sont hors de portée, commence à 25 et ajoute 5 s par semaine."},
+{id:'hipthrust',name:'Hip thrust',tag:'fessiers — extension de hanche',
+ intro:"Épaules sur un banc, barre sur les hanches, tu montes le bassin. L'exercice qui charge le plus directement les fessiers, moteurs de l'extension de hanche à l'appel.",
+ frames:[{label:'Bas',p:{h:[34,62],n:[42,66],hip:[68,92],k:[86,80],a:[86,118],t:[96,120],e:[44,80],hd:[56,86],props:bench(20,68,32),bar:[68,86]}},
+   {label:'Haut',p:{h:[32,60],n:[42,66],hip:[70,72],k:[88,78],a:[88,118],t:[98,120],e:[46,76],hd:[58,74],props:bench(20,68,32),bar:[70,66],
+     marks:'<line x1="42" y1="66" x2="70" y2="72" stroke="'+BLUE+'" stroke-width="2" stroke-dasharray="3 3"/>'}}],
+ steps:["Haut du dos contre le bord du banc, barre sur le pli des hanches avec une mousse.",
+  "Pieds à plat, tibias verticaux quand tu es en haut.",
+  "Monte jusqu'à la ligne genoux-épaules.",
+  "Serre une seconde en haut, redescends sans poser complètement."],
+ cues:["Menton légèrement rentré, côtes basses : c'est la hanche qui monte, pas le dos qui se cambre.",
+  "Si tu sens le bas du dos plutôt que les fessiers, tu montes trop haut."],
+ errors:["Hyperextension lombaire en haut.","Pieds trop loin : les ischios prennent le relais."],
+ start:"La progression en charge est rapide sur cet exercice, ne traîne pas sur les charges légères."},
+{id:'mollets',name:'Mollets debout, genou tendu',tag:'triceps sural, tendon d\'Achille',
+ intro:"Souvent négligé alors que le complexe mollet-Achille restitue une part importante de l'énergie élastique à l'impulsion. Genou tendu, on cible le gastrocnémien, celui qui travaille dans le saut.",
+ frames:[{label:'Bas',p:{h:[54,24],n:[54,36],hip:[54,72],k:[54,98],a:[54,120],t:[66,126],e:[60,54],hd:[62,74],
+   props:'<rect x="40" y="120" width="34" height="8" fill="'+INK+'" opacity=".25" rx="1"/>',marks:dot(54,124)}},
+   {label:'Haut',p:{h:[54,14],n:[54,26],hip:[54,62],k:[54,88],a:[54,110],t:[66,122],e:[60,44],hd:[62,64],
+     props:'<rect x="40" y="120" width="34" height="8" fill="'+INK+'" opacity=".25" rx="1"/>',marks:arrow(78,110,78,92)}}],
+ steps:["Pointes sur une marche, talons dans le vide.",
+  "Descends le talon lentement jusqu'à l'étirement complet.",
+  "Monte le plus haut possible, temps d'arrêt en haut.",
+  "Tempo lent : la descente compte autant que la montée."],
+ cues:["Jambe tendue, sinon tu changes de muscle cible.",
+  "Le gain vient surtout du bas de la descente."],
+ errors:["Rebondir en bas.","Amplitude tronquée."],
+ start:"Sur une jambe au poids de corps, c'est déjà exigeant. Haltère quand 4 × 10 passent facilement."},
+{id:'cmj',name:'Squat jump & saut avec contre-mouvement',tag:'pliométrie verticale',
+ intro:"Deux sauts qui se ressemblent mais ne mesurent pas la même chose. Le squat jump part d'une position basse tenue : il isole la force concentrique pure. Le contre-mouvement enchaîne sans pause et exploite l'élasticité. L'écart entre les deux est un diagnostic — voir l'onglet Profil.",
+ frames:[{label:'Armé',p:{h:[56,48],n:[54,58],hip:[40,86],k:[62,100],a:[52,124],t:[64,126],e:[42,74],hd:[30,84]}},
+   {label:'Extension',p:{h:[54,18],n:[54,30],hip:[54,66],k:[54,94],a:[54,116],t:[64,124],e:[52,12],hd:[52,-2],marks:arrow(80,80,80,40)}}],
+ steps:["Squat jump : descends à mi-hauteur, tiens 2 s immobile, explose sans te réarmer.",
+  "Contre-mouvement : depuis debout, descente rapide et remontée immédiate, aucune pause en bas.",
+  "Bras engagés : ils descendent avec toi et se projettent vers le haut à l'impulsion.",
+  "Réception souple, genoux qui absorbent, dans l'axe des pieds."],
+ cues:["Effort maximal à chaque rep. Ce n'est pas du cardio.",
+  "Dès que la hauteur baisse, la série est finie même s'il reste des reps au programme.",
+  "Sans lest : aucun bénéfice démontré à ajouter du poids sur les sauts pliométriques."],
+ errors:["Enchaîner sans récupération et transformer la séance en conditionnement.",
+  "Réception raide, jambes tendues."],
+ start:"45 à 60 s entre les séries. La fatigue à éviter est nerveuse, pas métabolique."},
+{id:'drop',name:'Drop jump',tag:'force réactive — temps de contact',
+ intro:"Tu descends d'une boîte, tu touches, tu ressautes immédiatement. Ce qui compte n'est pas la hauteur de la boîte mais la brièveté du contact. En dessous de 250 ms on est dans le cycle étirement-détente rapide ; au-dessus, l'exercice n'entraîne plus la qualité visée.",
+ frames:[{label:'Chute',p:{h:[54,30],n:[54,42],hip:[54,74],k:[54,98],a:[54,118],t:[64,120],e:[48,60],hd:[44,78],
+   props:'<rect x="26" y="120" width="30" height="8" fill="'+INK+'" opacity=".25" rx="1"/><line x1="88" y1="46" x2="88" y2="78" stroke="'+BLUE+'" stroke-width="2.5" stroke-dasharray="4 3"/><polygon points="88,84 83,74 93,74" fill="'+BLUE+'"/>'}},
+   {label:'Rebond',p:{h:[54,22],n:[54,34],hip:[54,68],k:[54,94],a:[54,114],t:[64,122],e:[52,16],hd:[52,2],
+     marks:'<text x="14" y="24" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="'+BLUE+'">&lt; 250 ms</text>'}}],
+ steps:["Pars de ta hauteur optimale, déterminée par le profilage (onglet Profil).",
+  "Ne saute pas de la boîte : avance le pied et laisse-toi tomber.",
+  "Réception sur l'avant du pied, et tu ressautes le plus vite possible.",
+  "4 × 4, récupération complète, en début de séance."],
+ cues:["Si tu t'écrases en bas, la boîte est trop haute. Descends-la.",
+  "Boîte plus basse avec contact court vaut infiniment mieux que l'inverse.",
+  "Ta hauteur optimale évolue : reprofile à chaque fin de cycle."],
+ errors:["Choisir la boîte à l'ego.","Faire des drop jumps avec un genou douloureux : c'est l'exercice qui charge le plus le tendon."],
+ start:"À introduire seulement au bloc 2, après quatre semaines de sauts simples."},
+{id:'appel',name:'Appel une jambe ou deux jambes',tag:'technique de saut',
+ intro:"L'appel à une jambe se prend en pleine course et donne plus de hauteur et de fluidité ; l'appel à deux jambes est plus stable et plus puissant. La plupart des joueurs sont nettement meilleurs dans l'un des deux.",
+ frames:[{label:'Une jambe',p:{h:[50,22],n:[50,34],hip:[52,70],k:[46,96],a:[42,122],t:[32,124],k2:[76,84],a2:[92,96],e:[48,14],hd:[46,0]}},
+   {label:'Deux jambes',p:{h:[54,26],n:[54,38],hip:[52,74],k:[58,98],a:[52,122],t:[62,124],k2:[60,98],a2:[54,122],e:[46,20],hd:[42,6]}}],
+ steps:["Une jambe : avant-dernier appui long qui freine et convertit la vitesse, dernier appui rapide, genou libre projeté vers le haut.",
+  "Deux jambes : les deux pieds arrivent quasi simultanément, buste plus redressé, bras armés en arrière puis lancés.",
+  "L'avant-dernier appui fonctionne comme un demi-drop jump : c'est là que se joue la conversion."],
+ cues:["Travaille sur un panier réglé bas puis remonte progressivement.",
+  "Deux séances par semaine, 48 à 72 h d'écart.",
+  "Filme-toi de profil. Tu verras des choses que tu ne sens pas."],
+ errors:["Trop d'élan : au-delà d'une certaine vitesse tu ne la convertis plus vers le haut.",
+  "Négliger l'appel sur lequel tu es moins à l'aise alors qu'en match les deux servent."],
+ start:"Le dunk sollicite fortement chevilles et genoux à la réception. Échauffement long, progression par étapes."}
+];
+
+var movesEl=document.getElementById('moves');
+MOVES.forEach(function(m){
+  var d=document.createElement('div'); d.className='move';
+  var body='<div class="frames">';
+  m.frames.forEach(function(f){body+='<div class="frame">'+fig(f.p)+'<span>'+f.label+'</span></div>';});
+  body+='</div><p>'+m.intro+'</p>';
+  body+='<h4>Comment faire</h4><ol>'+m.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol>';
+  body+='<h4>Points de contrôle</h4><ul>'+m.cues.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul>';
+  body+='<h4>Erreurs fréquentes</h4><ul class="errors">'+m.errors.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul>';
+  body+='<div class="startbox"><b>Note pratique</b>'+m.start+'</div>';
+  d.innerHTML='<button class="move-btn" type="button" aria-expanded="false" aria-controls="b-'+m.id+'">'+
+    '<b>'+m.name+'</b><i>'+m.tag+'</i></button><div class="move-body" id="b-'+m.id+'">'+body+'</div>';
+  movesEl.appendChild(d);
+});
+movesEl.addEventListener('click',function(ev){
+  var b=ev.target.closest('.move-btn'); if(!b) return;
+  var body=document.getElementById(b.getAttribute('aria-controls'));
+  var open=b.getAttribute('aria-expanded')==='true';
+  b.setAttribute('aria-expanded',open?'false':'true');
+  if(open){body.removeAttribute('data-open');}else{body.setAttribute('data-open','');}
+});
+
+/* ═══ Navigation ═══ */
+var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab[aria-controls]'));
+var menus=Array.prototype.slice.call(document.querySelectorAll('.menu'));
+function shutMenus(){
+  menus.forEach(function(m){m.removeAttribute('data-open');});
+  document.querySelectorAll('[data-menu]').forEach(function(b){b.setAttribute('aria-expanded','false');});
+}
+function select(tab,noScroll){
+  if(!tab) return;
+  tabs.forEach(function(t){
+    var on=t===tab;
+    t.setAttribute('aria-selected',on?'true':'false');
+    var p=document.getElementById(t.getAttribute('aria-controls'));
+    if(!p) return;
+    if(on){p.setAttribute('data-active','');}else{p.removeAttribute('data-active');}
+  });
+  /* surligner le groupe parent */
+  document.querySelectorAll('[data-menu]').forEach(function(b){
+    var m=document.getElementById(b.dataset.menu);
+    if(m&&m.contains(tab)){b.setAttribute('data-in','');}else{b.removeAttribute('data-in');}
+  });
+  shutMenus();
+  if(!noScroll) window.scrollTo({top:0,behavior:'smooth'});
+}
+tabs.forEach(function(t){t.addEventListener('click',function(){select(t);});});
+document.querySelectorAll('[data-menu]').forEach(function(b){
+  b.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    var m=document.getElementById(b.dataset.menu),was=m.hasAttribute('data-open');
+    shutMenus();
+    if(!was){m.setAttribute('data-open','');b.setAttribute('aria-expanded','true');}
+  });
+});
+document.addEventListener('click',function(ev){
+  var g=ev.target.closest('[data-goto]');
+  if(g){var t=document.getElementById(g.dataset.goto); if(t){select(t); return;}}
+  if(!ev.target.closest('.grp')) shutMenus();
+});
+document.addEventListener('keydown',function(ev){
+  if(ev.key==='Escape'){shutMenus(); closeAuth();}
+});
+function openMove(id){
+  select(document.getElementById('t-gestes'),true);
+  var btn=document.querySelector('.move-btn[aria-controls="b-'+id+'"]');
+  if(!btn) return;
+  if(btn.getAttribute('aria-expanded')!=='true') btn.click();
+  setTimeout(function(){btn.scrollIntoView({behavior:'smooth',block:'start'});},60);
+}
+
+/* ═══ Profil : état, persistance, calculs ═══ */
+/* ═══ Comptes locaux ═══════════════════════
+   Stockage navigateur uniquement. Ce n'est pas une frontiere de securite :
+   c'est un separateur de profils pour plusieurs joueurs sur un meme appareil.
+   La structure (utilisateur -> profil) est celle qu'on reprendra telle quelle
+   le jour ou l'on branche une vraie base de donnees.                        */
+var UKEY='verticale.users.v1', SKEY='verticale.session.v1';
+var session=null;
+function readJSON(k,d){try{var r=localStorage.getItem(k);return r?JSON.parse(r):d;}catch(e){return d;}}
+function writeJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+function users(){return readJSON(UKEY,{});}
+function hash(txt){
+  if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+    var b=new TextEncoder().encode('verticale::'+txt);
+    return crypto.subtle.digest('SHA-256',b).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf),function(x){
+        return ('00'+x.toString(16)).slice(-2);}).join('');
+    });
+  }
+  return Promise.resolve('plain::'+txt);
+}
+function profileKey(){return 'verticale.profil.'+(session||'invite');}
+var KEY=profileKey();
+var F={pname:'',ph:'',bw:'',sq:'',reach:'',vert:'',lvl:'int',per:'off'};
+var el={};
+Object.keys(F).forEach(function(k){el[k]=document.getElementById(k);});
+var savedTag=document.getElementById('saved'),savedT=null;
+
+function store(){
+  try{
+    localStorage.setItem(profileKey(),JSON.stringify(F));
+    savedTag.setAttribute('data-on','');
+    clearTimeout(savedT);
+    savedT=setTimeout(function(){savedTag.removeAttribute('data-on');},1400);
+    return true;
+  }catch(e){return false;}
+}
+function restore(){
+  try{
+    var raw=localStorage.getItem(profileKey()); if(!raw) return;
+    var o=JSON.parse(raw);
+    Object.keys(F).forEach(function(k){if(o[k]!==undefined&&o[k]!==null) F[k]=o[k];});
+    Object.keys(F).forEach(function(k){if(el[k]) el[k].value=F[k];});
+  }catch(e){}
+}
+function num(v){var n=parseFloat(v); return isFinite(n)?n:0;}
+function fr(n,d){return n.toFixed(d).replace('.',',');}
+
+function refresh(){
+  var w=num(F.bw),s=num(F.sq),h=num(F.ph),v=num(F.vert);
+  var reachGiven=num(F.reach);
+  var reach=reachGiven>0?reachGiven:(h>0?h*1.33:0);
+
+  /* bandeau d'en-tête */
+  var who=document.getElementById('whoami');
+  if(h>0||w>0){
+    var line=(h>0?Math.round(h)+' cm':'')+(h>0&&w>0?' · ':'')+(w>0?Math.round(w)+' kg':'');
+    var lbl={deb:'Débutant',int:'Confirmé',adv:'Compétiteur'}[F.lvl]+' · '+(F.per==='in'?'En saison':'Intersaison');
+    who.innerHTML='<b>'+(F.pname?F.pname:'Profil')+'</b>'+line+' · '+lbl;
+  } else {
+    who.innerHTML='<b>Profil</b>non renseigné';
+  }
+
+  /* force relative */
+  var ratioEl=document.getElementById('ratio'),targetEl=document.getElementById('target'),
+      phaseEl=document.getElementById('phase'),fill=document.getElementById('fill');
+  if(w>0&&s>0){
+    var r=s/w,goal=w*1.5;
+    ratioEl.textContent=fr(r,2);
+    fill.style.width=Math.max(0,Math.min(100,((r-0.5)/1.5)*100))+'%';
+    if(r>=1.5){targetEl.textContent='— base de force acquise';
+      phaseEl.innerHTML='<strong>Phase conversion.</strong> La base est là. Le levier passe du côté réactif, complex training et technique d\'appel. L\'onglet Force-vitesse te dira où exactement.';}
+    else if(r>=1.2){targetEl.textContent='— il te manque '+Math.round(goal-s)+' kg';
+      phaseEl.innerHTML='<strong>Phase mixte.</strong> Charge le squat deux fois par semaine tout en menant le travail réactif en parallèle. Le plan 12 semaines est calibré pour ce profil.';}
+    else{targetEl.textContent='— il te manque '+Math.round(goal-s)+' kg';
+      phaseEl.innerHTML='<strong>Phase force.</strong> Tes plus gros gains de détente sont ici, avant tout le reste. Priorité au squat lourd et à l\'unilatéral.';}
+  } else {
+    ratioEl.textContent='—'; targetEl.textContent=''; fill.style.width='0';
+    phaseEl.innerHTML='Renseigne ton poids et ton squat maximal pour situer ta force relative.';
+  }
+
+  /* objectifs chiffrés */
+  function put(id,txt){var n=document.getElementById(id); if(n) n.textContent=txt;}
+  put('o-sq15', w>0?Math.round(w*1.5)+' kg':'—');
+  put('o-sq20', w>0?Math.round(w*2)+' kg':'—');
+  put('o-prot', w>0?Math.round(w*1.6)+'–'+Math.round(w*2.2)+' g':'—');
+  put('o-gain', w>0?Math.round(w*2.5)+'–'+Math.round(w*5)+' g / sem':'—');
+  var bands={deb:[25,40],int:[40,65],adv:[55,80]};
+  var b=bands[F.lvl]||bands.int;
+  if(F.per==='in'){b=[Math.round(b[0]/2),Math.round(b[1]/2)];}
+  put('o-cont', b[0]+'–'+b[1]);
+
+  /* écart avec le cercle */
+  var RIM=305, DUNK=320;
+  put('o-reach', reach>0?Math.round(reach)+' cm':'—');
+  var src=document.getElementById('reach-src');
+  if(src) src.textContent = reachGiven>0 ? 'mesurée' : (h>0?'estimée à partir de ta taille — mesure-la pour affiner':'—');
+  var att=reach>0&&v>0?reach+v:0;
+  put('o-att', att>0?Math.round(att)+' cm':'—');
+  put('o-rim', reach>0?(att>0?(att>=RIM?'atteint':'+'+Math.round(RIM-att)+' cm'):Math.round(RIM-reach)+' cm de détente'):'—');
+  put('o-dunk', reach>0?(att>0?(att>=DUNK?'atteint':'+'+Math.round(DUNK-att)+' cm'):Math.round(DUNK-reach)+' cm de détente'):'—');
+
+  var dt=document.getElementById('dunk-txt');
+  if(dt){
+    if(reach>0&&v>0){
+      var need=DUNK-att;
+      if(need<=0) dt.innerHTML='Tu es au-dessus du seuil du dunk à une main. À partir d\'ici, ce qui bloque n\'est plus la détente mais la technique d\'appel et la prise de ballon.';
+      else if(need<=10) dt.innerHTML='Il te manque <b>'+Math.round(need)+' cm</b>. C\'est à portée d\'un cycle de douze semaines bien conduit. Travaille aussi l\'appel : quelques centimètres se gagnent en technique pure, sans rien changer physiquement.';
+      else if(need<=25) dt.innerHTML='Il te manque <b>'+Math.round(need)+' cm</b>. Compte deux à trois cycles. C\'est un objectif réaliste sur un an de travail sérieux, pas sur un été.';
+      else dt.innerHTML='Il te manque <b>'+Math.round(need)+' cm</b>. C\'est un chantier de plusieurs années, et il passe d\'abord par la force de base. Vise le cercle du bout des doigts comme premier jalon, c\'est un objectif mesurable et atteignable.';
+    } else if(reach>0){
+      dt.innerHTML='Renseigne ta détente avec élan pour voir l\'écart qui te sépare du cercle.';
+    } else {
+      dt.innerHTML='Renseigne ta taille et ta détente pour voir l\'écart.';
+    }
+  }
+
+  /* textes personnalisés ailleurs sur le site */
+  var cw=document.getElementById('corps-head');
+  if(cw) cw.textContent = (h>0?Math.round(h)+' cm':'Taille inconnue')+(w>0?' pour '+Math.round(w)+' kg':'');
+  var cg=document.getElementById('corps-gain');
+  if(cg) cg.textContent = w>0?Math.round(w*2.5)+' à '+Math.round(w*5)+' g par semaine pour toi':'selon ton poids';
+  var cp=document.getElementById('corps-prot');
+  if(cp) cp.textContent = w>0?Math.round(w*1.6)+' à '+Math.round(w*2.2)+' g par jour':'selon ton poids';
+
+  /* saison : synchronise l'onglet Plan */
+  if(typeof setSeason==='function') setSeason(F.per,true);
+}
+
+Object.keys(F).forEach(function(k){
+  if(!el[k]) return;
+  el[k].addEventListener('input',function(){F[k]=el[k].value; store(); refresh();});
+  el[k].addEventListener('change',function(){F[k]=el[k].value; store(); refresh();});
+});
+document.getElementById('wipe').addEventListener('click',function(){
+  try{localStorage.removeItem(profileKey());}catch(e){}
+  Object.keys(F).forEach(function(k){F[k]=(k==='lvl'?'int':(k==='per'?'off':'')); if(el[k]) el[k].value=F[k];});
+  refresh();
+});
+restore();
+
+/* ═══ Profil force-vitesse ═══ */
+var ids=['sj','cmj','cmja','djh','djt'],inp={};
+ids.forEach(function(i){inp[i]=document.getElementById(i);});
+function setDiag(box,bar,val,txt,value,pct,html,warn){
+  document.getElementById(val).textContent=value;
+  document.getElementById(bar).style.width=Math.max(2,Math.min(100,pct))+'%';
+  document.getElementById(txt).innerHTML=html;
+  document.getElementById(box).className='diag'+(warn?' warn':'');
+}
+function updateProfile(){
+  var sjv=parseFloat(inp.sj.value)||0,cmjv=parseFloat(inp.cmj.value)||0,
+      cmjav=parseFloat(inp.cmja.value)||0,djhv=parseFloat(inp.djh.value)||0,
+      djtv=parseFloat(inp.djt.value)||0;
+
+  /* ratio élastique = CMJ / SJ */
+  if(sjv>0&&cmjv>0){
+    var eur=cmjv/sjv;
+    var pct=((eur-1)/0.25)*100;
+    var html,warn=false;
+    if(eur<1.05){warn=true;
+      html='<b>Élasticité sous-exploitée.</b> Tu produis de la force mais tu ne récupères presque rien du contre-mouvement. Priorité au travail pliométrique et aux rebonds, pas à la charge.';}
+    else if(eur<=1.15){
+      html='<b>Dans la norme.</b> Ton cycle étirement-détente lent fonctionne correctement. Le verrou est ailleurs : regarde la force relative et la réactivité.';}
+    else{
+      html='<b>Très élastique.</b> Tu tires beaucoup du contre-mouvement, ce qui masque souvent un moteur perfectible. Charge la force maximale, tu as de la marge à convertir.';}
+    setDiag('d-eur','b-eur','v-eur','t-eur',fr(eur,2),pct,html,warn);
+  }
+
+  /* RSI = hauteur (m) / temps de contact (s) */
+  if(djhv>0&&djtv>0){
+    var rsi=(djhv/100)/(djtv/1000);
+    var pct2=(rsi/3.5)*100;
+    var h2,w2=false;
+    if(djtv>250){w2=true;
+      h2='<b>Contact trop long ('+Math.round(djtv)+' ms).</b> Au-delà de 250 ms tu n\'es plus dans le cycle rapide : cette boîte est trop haute pour toi aujourd\'hui. Redescends jusqu\'à repasser sous ce seuil.';}
+    else if(rsi<1.5){w2=true;
+      h2='<b>Réactivité à construire.</b> En dessous de 1,5, les drop jumps hauts sont contre-productifs. Reconstruis avec des rebonds courts, des sauts à la corde et des boîtes basses avant de charger le réactif.';}
+    else if(rsi<2.5){
+      h2='<b>Correct.</b> Zone intermédiaire. Le travail réactif est productif pour toi : c\'est là qu\'il y a des centimètres à prendre.';}
+    else{
+      h2='<b>Excellent.</b> Au-dessus de 2,5, ta réactivité n\'est plus le facteur limitant. Cherche ailleurs — force maximale ou technique d\'appel.';}
+    setDiag('d-rsi','b-rsi','v-rsi','t-rsi',fr(rsi,2),pct2,h2,w2);
+  }
+
+  /* apport des bras */
+  if(cmjv>0&&cmjav>0){
+    var gain=((cmjav-cmjv)/cmjv)*100;
+    var pct3=(gain/20)*100;
+    var h3,w3=false;
+    if(gain<8){w3=true;
+      h3='<b>Bras sous-utilisés.</b> Un balancier bien coordonné apporte typiquement autour de 10 %. Sous 8 %, il y a des centimètres gratuits à récupérer en technique, sans aucun travail physique supplémentaire.';}
+    else if(gain<=16){
+      h3='<b>Coordination correcte.</b> Ton balancier fait son travail. Continue à l\'entretenir sur les sauts avec élan.';}
+    else{
+      h3='<b>Excellent balancier.</b> Tu exploites très bien tes bras. Attention à ne pas compenser un déficit de jambes par la technique — croise avec ta force relative.';}
+    setDiag('d-arm','b-arm','v-arm','t-arm',Math.round(gain)+' %',pct3,h3,w3);
+  }
+}
+ids.forEach(function(i){inp[i].addEventListener('input',updateProfile);});
+updateProfile();
+
+/* ═══ Saison ═══ */
+var seasonBox=document.getElementById('season'),seasonNote=document.getElementById('season-note');
+var NOTES={
+ off:'<h3>Intersaison</h3><p class="meta">Le plan complet s\'applique</p>'+
+   '<p>Quatre séances par semaine : deux de force, une de pliométrie, une d\'appuis. C\'est la période où les gros gains se font, parce que tu peux accepter de la fatigue résiduelle sans que ça coûte un match.</p>'+
+   '<p>Place les séances les plus dures en début de semaine, et garde 48 à 72 h entre deux sollicitations de la même qualité.</p>',
+ in:'<h3>En saison</h3><p class="meta">Maintenir sans compromettre les matchs</p>'+
+   '<p>Deux séances par semaine suffisent à maintenir, à condition de garder l\'intensité et de couper le volume. C\'est l\'inverse de l\'intuition : on allège en supprimant des séries, pas en baissant les charges.</p>'+
+   '<ul class="tight"><li>Rien de lourd dans les <b>48 h</b> avant un match.</li>'+
+   '<li>Pas de pliométrie intense dans les <b>72 h</b> avant un match — le drop jump est le premier à sauter.</li>'+
+   '<li>Le lendemain de match : mobilité, isométries légères, rien d\'explosif.</li>'+
+   '<li>Divise le volume de contacts par deux par rapport au plan : les matchs en fournissent déjà beaucoup.</li>'+
+   '<li>Si le calendrier serre, garde le squat lourd en priorité et sacrifie l\'accessoire.</li></ul>'+
+   '<p>Sur une saison entière, les progressions sont plus lentes. C\'est normal et ce n\'est pas un échec : l\'objectif en saison est de ne rien perdre.</p>'
+};
+function setSeason(s){
+  if(!NOTES||!NOTES[s]) return;
+  Array.prototype.forEach.call(seasonBox.children,function(b){
+    b.setAttribute('aria-pressed',b.dataset.s===s?'true':'false');
+  });
+  seasonNote.innerHTML=NOTES[s];
+}
+seasonBox.addEventListener('click',function(ev){
+  var b=ev.target.closest('button'); if(!b) return;
+  F.per=b.dataset.s; if(el.per) el.per.value=F.per;
+  store(); refresh();
+});
+
+/* ═══ Séances ═══ */
+var SESSIONS=[
+ {key:'fa',name:'Force A',tag:'jambes lourd',
+  note:"Le socle. Charges lourdes, séries courtes, repos longs. Adapte le schéma de séries selon le bloc en cours.",
+  ex:[{n:'Squat arrière',d:'selon bloc',s:5,note:'4×6 en accumulation, 5×3 en intensification, 3×2 en expression.',m:'squat'},
+   {n:'Soulevé de terre roumain',d:'3-4 × 5-8',s:4,note:'Charnière de hanche, genoux bloqués, dos plat.',m:'rdl'},
+   {n:'Split squat bulgare',d:'3 × 6-8 / jambe',s:3,note:'Commence par le côté faible.',m:'bulgare'},
+   {n:'Mollets debout',d:'4 × 8-10',s:4,note:'Tempo lent, amplitude complète.',m:'mollets'},
+   {n:'Wall sit isométrique',d:'5 × 45 s',s:5,note:'Prévention tendon rotulien.',m:'espagnol'}]},
+ {key:'fb',name:'Force B',tag:'excentrique',
+  note:"Séance orientée freinage. Celle qui rend les appuis vifs, pas celle qui fait sauter plus haut.",
+  ex:[{n:'Squat tempo 4-0-1',d:'4 × 5',s:4,note:'Quatre secondes à la descente, charge allégée.',m:'squat'},
+   {n:'Nordic curl',d:'4 × 4',s:4,note:'Freine le plus bas possible.',m:'nordic'},
+   {n:'Hip thrust',d:'4 × 5',s:4,note:'Ligne genoux-épaules en haut, une seconde de serrage.',m:'hipthrust'},
+   {n:'Arrêt sur deux appuis',d:'6 reps',s:6,note:'Angle selon le bloc : 45°, puis 90°, puis réactif.'},
+   {n:'505 chronométré',d:'4 / côté',s:4,note:'Note aussi ton 15 m pour calculer le déficit.'}]},
+ {key:'pa',name:'Plyo',tag:'verticale',
+  note:"Compte tes contacts. Qualité avant quantité : dès que la hauteur baisse, la série est finie.",
+  ex:[{n:'Squat jump',d:'4 × 5',s:4,note:'Départ arrêté, sans lest.',m:'cmj'},
+   {n:'Saut avec contre-mouvement',d:'4 × 5',s:4,note:'Effort maximal, bras engagés.',m:'cmj'},
+   {n:'Drop jump',d:'4 × 4',s:4,note:'À ta hauteur optimale. Bloc 2 et 3 uniquement.',m:'drop'},
+   {n:'Technique d\'appel',d:'10 min',s:2,note:'Panier bas puis remontée progressive.',m:'appel'}]},
+ {key:'pb',name:'Complex',tag:'lourd + explosif',
+  note:"Alternance charge lourde / mouvement explosif. Les 3 min entre les deux ne sont pas négociables.",
+  ex:[{n:'Squat lourd 3 reps → 5 sauts',d:'4 blocs',s:4,note:'3 min entre charge et sauts, 3 min avant le bloc suivant.',m:'squat'},
+   {n:'Hip thrust → sauts',d:'3 blocs',s:3,note:'Même logique : force puis expression.',m:'hipthrust'},
+   {n:'Sauts à une jambe',d:'3 × 4 / jambe',s:3,note:'La plupart des appels au basket sont unipodaux.',m:'appel'},
+   {n:'Squat espagnol isométrique',d:'5 × 45 s',s:5,note:'Fin de séance, entretien du tendon.',m:'espagnol'}]}
+];
+var picker=document.getElementById('picker'),panel=document.getElementById('session'),current=0;
+SESSIONS.forEach(function(s,i){
+  var b=document.createElement('button');
+  b.className='pick'; b.type='button';
+  b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.innerHTML='<b>'+s.name+'</b><span>'+s.tag+'</span>';
+  b.addEventListener('click',function(){
+    current=i;
+    Array.prototype.forEach.call(picker.children,function(c,j){c.setAttribute('aria-pressed',j===i?'true':'false');});
+    render();
+  });
+  picker.appendChild(b);
+});
+function render(){
+  var s=SESSIONS[current];
+  var html='<h3>'+s.name+'</h3><p class="meta">'+s.tag+'</p><p>'+s.note+'</p>';
+  s.ex.forEach(function(e){
+    html+='<div class="ex"><div class="ex-head"><span class="ex-name">'+e.n+
+      '</span><span class="ex-dose">'+e.d+'</span></div><p class="ex-note">'+e.note+'</p>';
+    if(e.m) html+='<button class="ex-link" type="button" data-move="'+e.m+'">Comment faire ?</button>';
+    html+='<div class="dots">';
+    for(var k=0;k<e.s;k++) html+='<button class="dot" type="button" aria-pressed="false" aria-label="Série '+(k+1)+'"></button>';
+    html+='</div></div>';
+  });
+  panel.innerHTML=html;
+}
+panel.addEventListener('click',function(ev){
+  var link=ev.target.closest('.ex-link');
+  if(link){openMove(link.dataset.move); return;}
+  var d=ev.target.closest('.dot'); if(!d) return;
+  d.setAttribute('aria-pressed',d.getAttribute('aria-pressed')==='true'?'false':'true');
+});
+render();
+
+/* ═══ Chrono ═══ */
+var total=180,left=180,tick=null,running=false;
+var clock=document.getElementById('clock'),startstop=document.getElementById('startstop');
+function paint(){
+  var m=Math.floor(left/60),s=left%60;
+  clock.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  clock.classList.toggle('done',left===0);
+}
+function beep(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    var ctx=new AC(),o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='square'; o.frequency.value=880;
+    g.gain.setValueAtTime(.14,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);
+    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+.5);
+  }catch(e){}
+  if(navigator.vibrate) navigator.vibrate([200,90,200]);
+}
+function stopT(){running=false;clearInterval(tick);tick=null;startstop.textContent='Démarrer';}
+startstop.addEventListener('click',function(){
+  if(running){stopT();return;}
+  if(left===0) left=total;
+  running=true; startstop.textContent='Pause';
+  tick=setInterval(function(){left--;paint();if(left<=0){left=0;paint();stopT();beep();}},1000);
+});
+document.getElementById('reset').addEventListener('click',function(){stopT();left=total;paint();});
+Array.prototype.forEach.call(document.querySelectorAll('.presets button[data-sec]'),function(b){
+  b.addEventListener('click',function(){stopT();total=parseInt(b.dataset.sec,10);left=total;paint();});
+});
+paint();
+
+/* ═══ Contacts ═══ */
+var contacts=0,cval=document.getElementById('cval'),cfill=document.getElementById('cfill'),
+    clabel=document.getElementById('clabel');
+function paintCount(){
+  cval.textContent=contacts;
+  cfill.style.width=Math.min(100,(contacts/128)*100)+'%';
+  if(contacts===0) clabel.textContent='Zone haute 50–80. La zone hachurée, c\'est le trop-plein.';
+  else if(contacts<40) clabel.textContent='Encore '+(40-contacts)+' contacts pour atteindre la cible du bloc 1.';
+  else if(contacts<=80) clabel.textContent='Dans la zone. Arrête-toi dès que la hauteur baisse.';
+  else clabel.textContent='Au-dessus de 80 : chaque contact charge le tendon sans rien apporter.';
+}
+document.getElementById('cplus').addEventListener('click',function(){contacts++;paintCount();});
+document.getElementById('cplus5').addEventListener('click',function(){contacts+=5;paintCount();});
+document.getElementById('cminus').addEventListener('click',function(){contacts=Math.max(0,contacts-1);paintCount();});
+paintCount();
+
+/* ═══ Douleur ═══ */
+var pain=document.getElementById('pain'),painval=document.getElementById('painval'),
+    painflag=document.getElementById('painflag');
+pain.addEventListener('input',function(){
+  var v=parseInt(pain.value,10); painval.textContent=v;
+  if(v===0){painflag.className='flag ok';
+    painflag.innerHTML='<b>Feu vert</b>Séance normale. Continue à monter le volume par paliers.';}
+  else if(v<=3){painflag.className='flag ok';
+    painflag.innerHTML='<b>Acceptable</b>Tu peux charger, sans augmenter le volume aujourd\'hui. Le seuil retenu est 3 sur 10 : en dessous, le tendon encaisse.';}
+  else if(v<=5){painflag.className='flag';
+    painflag.innerHTML='<b>Prudence</b>Coupe la pliométrie du jour. Garde la force lourde à amplitude réduite et les isométries, qui soulagent souvent la douleur.';}
+  else{painflag.className='flag';
+    painflag.innerHTML='<b>Stop sur les sauts</b>Pas de pliométrie ni de drop jump. Isométries seulement. Si ça dure ou que ça grimpe, va voir un kiné.';}
+});
+
+/* ═══ Interface des comptes ═══ */
+var veil=document.getElementById('veil'),aMail=document.getElementById('a-mail'),
+    aPass=document.getElementById('a-pass'),aName=document.getElementById('a-name'),
+    aNameL=document.getElementById('a-name-l'),aErr=document.getElementById('a-err'),
+    aGo=document.getElementById('a-go'),aSwap=document.getElementById('a-swap'),
+    aTitle=document.getElementById('auth-title'),aSub=document.getElementById('auth-sub'),
+    authbar=document.getElementById('authbar');
+var mode='login';
+
+function closeAuth(){veil.removeAttribute('data-open'); aErr.textContent='';}
+function openAuth(m){
+  mode=m||'login'; paintAuth(); aErr.textContent='';
+  aMail.value=''; aPass.value=''; aName.value='';
+  veil.setAttribute('data-open','');
+  setTimeout(function(){(mode==='signup'?aName:aMail).focus();},50);
+}
+function paintAuth(){
+  var up=mode==='signup';
+  aTitle.textContent=up?'Créer un compte':'Connexion';
+  aSub.textContent=up?'Un profil par joueur':'Retrouve ton profil';
+  aName.style.display=up?'':'none'; aNameL.style.display=up?'':'none';
+  aGo.textContent=up?'Créer mon compte':'Se connecter';
+  aSwap.textContent=up?'Déjà un compte ? Se connecter':'Pas encore de compte ? Créer un compte';
+  aPass.setAttribute('autocomplete',up?'new-password':'current-password');
+}
+function paintAuthbar(){
+  if(session){
+    var u=users()[session]||{};
+    authbar.innerHTML='<button class="me" type="button" id="b-me">'+
+      (u.name?u.name:session).slice(0,12)+'</button>'+
+      '<button class="lin" type="button" id="b-out">Sortir</button>';
+    document.getElementById('b-me').addEventListener('click',function(){
+      select(document.getElementById('t-moi'));
+    });
+    document.getElementById('b-out').addEventListener('click',logout);
+  } else {
+    authbar.innerHTML='<button class="lin" type="button" id="b-in">Connexion</button>'+
+      '<button class="reg" type="button" id="b-up">Inscription</button>';
+    document.getElementById('b-in').addEventListener('click',function(){openAuth('login');});
+    document.getElementById('b-up').addEventListener('click',function(){openAuth('signup');});
+  }
+}
+function loadProfile(){
+  Object.keys(F).forEach(function(k){F[k]=(k==='lvl'?'int':(k==='per'?'off':''));});
+  restore();
+  Object.keys(F).forEach(function(k){if(el[k]) el[k].value=F[k];});
+  refresh();
+}
+function login(id){
+  session=id; try{localStorage.setItem(SKEY,id);}catch(e){}
+  paintAuthbar(); loadProfile(); closeAuth();
+}
+function logout(){
+  session=null; try{localStorage.removeItem(SKEY);}catch(e){}
+  paintAuthbar(); loadProfile();
+  select(document.getElementById('t-home'));
+}
+aSwap.addEventListener('click',function(){mode=(mode==='login'?'signup':'login'); paintAuth(); aErr.textContent='';});
+document.getElementById('auth-close').addEventListener('click',closeAuth);
+veil.addEventListener('click',function(ev){if(ev.target===veil) closeAuth();});
+[aMail,aPass,aName].forEach(function(i){
+  i.addEventListener('keydown',function(ev){if(ev.key==='Enter') aGo.click();});
+});
+
+aGo.addEventListener('click',function(){
+  var id=(aMail.value||'').trim().toLowerCase(), pw=aPass.value||'';
+  aErr.textContent='';
+  if(!id){aErr.textContent='Renseigne un identifiant.'; return;}
+  if(pw.length<4){aErr.textContent='Le mot de passe fait au moins 4 caractères.'; return;}
+  var db=users();
+  if(mode==='signup'){
+    if(db[id]){aErr.textContent='Ce compte existe déjà. Connecte-toi.'; return;}
+    hash(pw).then(function(hh){
+      db[id]={name:(aName.value||'').trim(),h:hh,at:Date.now()};
+      if(!writeJSON(UKEY,db)){aErr.textContent='Impossible d\'enregistrer : le stockage du navigateur est bloqué.'; return;}
+      login(id);
+      if(!F.pname && aName.value){
+        F.pname=aName.value.trim();
+        if(el.pname) el.pname.value=F.pname;
+        store(); refresh();
+      }
+      select(document.getElementById('t-moi'));
+    });
+  } else {
+    if(!db[id]){aErr.textContent='Compte inconnu sur cet appareil.'; return;}
+    hash(pw).then(function(hh){
+      if(db[id].h!==hh){aErr.textContent='Mot de passe incorrect.'; return;}
+      login(id);
+    });
+  }
+});
+
+try{session=localStorage.getItem(SKEY)||null;}catch(e){session=null;}
+if(session&&!users()[session]) session=null;
+KEY=profileKey();
+paintAuthbar();
+
+/* ═══ Charte graphique ═══════════════════════
+   Deux couleurs choisies, le reste est derive : nuances de fond, surfaces
+   des cartes, encre et filets. La luminance du fond decide si l'encre passe
+   en clair ou en sombre, pour que le contraste reste lisible dans les deux cas.
+   Les couleurs d'alerte (douleur, erreurs) ne sont jamais thematisees :
+   elles doivent rester identifiables comme des avertissements.            */
+var TKEY='verticale.theme.v1';
+/* La palette du club est declaree explicitement plutot que derivee :
+   les bleus intermediaires du MUC sont plus satures que ce qu'un simple
+   melange vers le noir produirait.                                        */
+var MUC={acc:'#006db3', bg:'#edf3f6', dk:'#bed6ea', surf:'#ffffff', a2:'#f6ce4c'};
+var DEF={acc:MUC.acc, bg:MUC.bg, dk:MUC.dk, surf:MUC.surf, a2:MUC.a2};
+var PRESETS=[
+  {n:'MUC Omnisports', acc:MUC.acc, bg:MUC.bg, dk:MUC.dk, surf:MUC.surf, a2:MUC.a2},
+  {n:'MUC sombre', acc:'#f6ce4c', bg:'#062a44', dk:'#0d3d5f', surf:'#0b3552', a2:'#4892c9'},
+  {n:'Parquet',   acc:'#1B4B8F', bg:'#E0CFA8'},
+  {n:'Bleu nuit', acc:'#E8A33D', bg:'#14243D'},
+  {n:'Grenat',    acc:'#8E1B2E', bg:'#F0E9E2'},
+  {n:'Vert',      acc:'#0E5C42', bg:'#EDE9DC'},
+  {n:'Ardoise',   acc:'#3E7CB1', bg:'#1E2228'},
+  {n:'Sable',     acc:'#C2410C', bg:'#F6F1E7'}
+];
+function hex2rgb(x){
+  x=(x||'').replace('#','');
+  if(x.length===3) x=x[0]+x[0]+x[1]+x[1]+x[2]+x[2];
+  var n=parseInt(x,16);
+  return [(n>>16)&255,(n>>8)&255,n&255];
+}
+function rgb2hex(c){
+  return '#'+c.map(function(v){
+    return ('0'+Math.max(0,Math.min(255,Math.round(v))).toString(16)).slice(-2);
+  }).join('');
+}
+function mix(a,b,t){return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];}
+function lum(c){
+  var s=c.map(function(v){v/=255; return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});
+  return .2126*s[0]+.7152*s[1]+.0722*s[2];
+}
+function applyTheme(acc,bg,x){
+  x=x||{};
+  var R=document.documentElement.style, c=hex2rgb(bg), W=[255,255,255], K=[0,0,0];
+  var dark = lum(c) < 0.35;
+  R.setProperty('--parquet', bg);
+  R.setProperty('--parquet-dk', x.dk   || rgb2hex(mix(c, dark?W:K, dark?0.10:0.13)));
+  R.setProperty('--chalk',     x.surf  || rgb2hex(mix(c, W, dark?0.06:0.72)));
+  R.setProperty('--line', acc);
+  /* couleur secondaire : aplats et reperes d'objectif */
+  var a2 = x.a2 || acc;
+  var a2c = hex2rgb(a2);
+  R.setProperty('--accent2', a2);
+  R.setProperty('--accent2-soft','rgba('+a2c[0]+','+a2c[1]+','+a2c[2]+',.20)');
+  /* meme teinte assombrie pour rester lisible en texte */
+  R.setProperty('--gold', lum(a2c)>0.45 ? rgb2hex(mix(a2c,K,0.55)) : a2);
+  if(dark){
+    R.setProperty('--ink','#F3F0E8');
+    R.setProperty('--ink-soft','rgba(243,240,232,.60)');
+    R.setProperty('--rule','rgba(243,240,232,.20)');
+  } else {
+    R.setProperty('--ink','#171B21');
+    R.setProperty('--ink-soft','#5C6472');
+    R.setProperty('--rule','rgba(23,27,33,.14)');
+  }
+  var m=document.querySelector('meta[name=theme-color]'); if(m) m.setAttribute('content',bg);
+  var ca=document.getElementById('c-acc'), cb=document.getElementById('c-bg');
+  if(ca) ca.value=acc; if(cb) cb.value=bg;
+  Array.prototype.forEach.call(document.querySelectorAll('#presets button'),function(b){
+    b.setAttribute('aria-pressed', (b.dataset.acc===acc&&b.dataset.bg===bg)?'true':'false');
+  });
+}
+function saveTheme(acc,bg,x){
+  var o={acc:acc,bg:bg};
+  if(x){if(x.dk)o.dk=x.dk; if(x.surf)o.surf=x.surf; if(x.a2)o.a2=x.a2;}
+  try{localStorage.setItem(TKEY,JSON.stringify(o));}catch(e){}
+  applyTheme(acc,bg,x);
+}
+(function(){
+  var box=document.getElementById('presets');
+  PRESETS.forEach(function(t){
+    var b=document.createElement('button');
+    b.type='button'; b.title=t.n; b.setAttribute('aria-label','Thème '+t.n);
+    b.dataset.acc=t.acc; b.dataset.bg=t.bg;
+    b.style.background=t.surf||t.bg;
+    b.innerHTML='<i style="background:'+t.acc+'"></i>'+
+      (t.a2?'<u style="background:'+t.a2+'"></u>':'');
+    b.addEventListener('click',function(){saveTheme(t.acc,t.bg,t);});
+    box.appendChild(b);
+  });
+  var ca=document.getElementById('c-acc'), cb=document.getElementById('c-bg');
+  /* choix manuel : on repasse en mode derive, sans surcharges */
+  function fromPickers(){saveTheme(ca.value,cb.value,null);}
+  ca.addEventListener('input',fromPickers);
+  cb.addEventListener('input',fromPickers);
+  document.getElementById('c-reset').addEventListener('click',function(){saveTheme(DEF.acc,DEF.bg,DEF);});
+  var t=readJSON(TKEY,DEF);
+  applyTheme(t.acc||DEF.acc, t.bg||DEF.bg, t);
+})();
+
+loadProfile();
+})();
+</script>
+</body>
+</html>
