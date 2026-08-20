@@ -11,6 +11,8 @@ import ForceVitessePanel from './components/ForceVitessePanel.vue'
 import PlanPanel from './components/PlanPanel.vue'
 import SeancePanel from './components/SeancePanel.vue'
 import GestesPanel from './components/GestesPanel.vue'
+import ChronoPanel from './components/ChronoPanel.vue'
+import AppuisPanel from './components/AppuisPanel.vue'
 import SettingsPanel from './components/SettingsPanel.vue'
 import StubPanel from './components/StubPanel.vue'
 
@@ -163,6 +165,8 @@ provide('goto', goto)
       <PlanPanel v-else-if="currentTab === 'plan'" />
       <SeancePanel v-else-if="currentTab === 'seance'" />
       <GestesPanel v-else-if="currentTab === 'gestes'" />
+      <ChronoPanel v-else-if="currentTab === 'chrono'" />
+      <AppuisPanel v-else-if="currentTab === 'appuis'" />
       <SettingsPanel v-else-if="currentTab === 'parametres'" />
       <StubPanel v-else :title="currentLabel" />
     </section>
