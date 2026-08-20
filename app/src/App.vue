@@ -7,6 +7,7 @@ import { whoami } from './composables/useProfile'
 import AuthModal from './components/AuthModal.vue'
 import HomePanel from './components/HomePanel.vue'
 import MonProfilPanel from './components/MonProfilPanel.vue'
+import ForceVitessePanel from './components/ForceVitessePanel.vue'
 import SettingsPanel from './components/SettingsPanel.vue'
 import StubPanel from './components/StubPanel.vue'
 
@@ -155,6 +156,7 @@ provide('goto', goto)
     <section class="panel" data-active role="tabpanel">
       <HomePanel v-if="currentTab === 'home'" />
       <MonProfilPanel v-else-if="currentTab === 'moi'" />
+      <ForceVitessePanel v-else-if="currentTab === 'profil'" />
       <SettingsPanel v-else-if="currentTab === 'parametres'" />
       <StubPanel v-else :title="currentLabel" />
     </section>
