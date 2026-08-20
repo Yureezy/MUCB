@@ -1,7 +1,134 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
+import { ref, computed, provide, onMounted, onUnmounted } from 'vue'
+import { NAV, labelFor } from './nav'
+import { initTheme } from './composables/useTheme'
+import { session, currentUser, signOut } from './composables/useAuth'
+import AuthModal from './components/AuthModal.vue'
+import HomePanel from './components/HomePanel.vue'
+import StubPanel from './components/StubPanel.vue'
+
+const currentTab = ref('home')
+const openMenu = ref(null)
+const authModal = ref(null)
+
+const currentLabel = computed(() => labelFor(currentTab.value))
+const displayName = computed(() => {
+  const u = currentUser()
+  return (u && u.name ? u.name : session.value || '').slice(0, 12)
+})
+
+function groupContains(entry, tabId) {
+  return !!entry.children && entry.children.some((c) => c.id === tabId)
+}
+
+function goto(id) {
+  currentTab.value = id
+  openMenu.value = null
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+function toggleMenu(ev, groupId) {
+  ev.stopPropagation()
+  openMenu.value = openMenu.value === groupId ? null : groupId
+}
+function closeMenus() {
+  openMenu.value = null
+}
+function doLogout() {
+  signOut()
+  goto('home')
+}
+function onAuthenticated({ signup }) {
+  if (signup) goto('moi')
+}
+
+function onDocumentClick(ev) {
+  if (!ev.target.closest('.grp')) closeMenus()
+}
+function onKeydown(ev) {
+  if (ev.key === 'Escape') {
+    closeMenus()
+    authModal.value?.close()
+  }
+}
+
+onMounted(() => {
+  initTheme()
+  document.addEventListener('click', onDocumentClick)
+  document.addEventListener('keydown', onKeydown)
+})
+onUnmounted(() => {
+  document.removeEventListener('click', onDocumentClick)
+  document.removeEventListener('keydown', onKeydown)
+})
+
+provide('goto', goto)
 </script>
 
 <template>
-  <HelloWorld />
+  <div class="rail" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="bar">
+      <button class="logo" type="button" aria-label="Accueil Verticale — MUCB" @click="goto('home')">
+        <svg viewBox="0 0 18 28" aria-hidden="true">
+          <line x1="11" y1="1" x2="11" y2="27" stroke="currentColor" stroke-width="2" />
+          <g stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="4" x2="11" y2="4" /><line x1="7" y1="9" x2="11" y2="9" />
+            <line x1="3" y1="14" x2="11" y2="14" /><line x1="7" y1="19" x2="11" y2="19" />
+            <line x1="3" y1="24" x2="11" y2="24" />
+          </g>
+          <line x1="17" y1="2" x2="14" y2="26" stroke="var(--accent2)" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        <b>Verticale</b>
+      </button>
+
+      <nav class="main" aria-label="Navigation">
+        <button class="tab" role="tab" :aria-selected="currentTab === 'home'" @click="goto('home')">Accueil</button>
+
+        <span v-for="group in NAV.filter((e) => e.children)" :key="group.id" class="grp">
+          <button
+            class="tab"
+            type="button"
+            aria-haspopup="true"
+            :aria-expanded="openMenu === group.id"
+            :data-in="groupContains(group, currentTab) ? '' : null"
+            @click="toggleMenu($event, group.id)"
+          >
+            {{ group.label }}
+          </button>
+          <span class="menu" :data-open="openMenu === group.id ? '' : null">
+            <button
+              v-for="child in group.children"
+              :key="child.id"
+              class="tab"
+              role="tab"
+              :aria-selected="currentTab === child.id"
+              @click="goto(child.id)"
+            >
+              {{ child.label }}
+            </button>
+          </span>
+        </span>
+
+        <button class="tab" role="tab" :aria-selected="currentTab === 'debut'" @click="goto('debut')">Débuter</button>
+      </nav>
+
+      <div class="authbar">
+        <template v-if="session">
+          <button class="me" type="button" @click="goto('moi')">{{ displayName }}</button>
+          <button class="lin" type="button" @click="doLogout">Sortir</button>
+        </template>
+        <template v-else>
+          <button class="lin" type="button" @click="authModal.open('login')">Connexion</button>
+          <button class="reg" type="button" @click="authModal.open('signup')">Inscription</button>
+        </template>
+      </div>
+    </div>
+
+    <section class="panel" data-active role="tabpanel">
+      <HomePanel v-if="currentTab === 'home'" />
+      <StubPanel v-else :title="currentLabel" />
+    </section>
+  </div>
+
+  <AuthModal ref="authModal" @authenticated="onAuthenticated" />
 </template>
