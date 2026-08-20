@@ -7,6 +7,7 @@ import { whoami } from './composables/useProfile'
 import AuthModal from './components/AuthModal.vue'
 import HomePanel from './components/HomePanel.vue'
 import MonProfilPanel from './components/MonProfilPanel.vue'
+import SettingsPanel from './components/SettingsPanel.vue'
 import StubPanel from './components/StubPanel.vue'
 
 const currentTab = ref('home')
@@ -114,6 +115,29 @@ provide('goto', goto)
         <button class="tab" role="tab" :aria-selected="currentTab === 'debut'" @click="goto('debut')">Débuter</button>
       </nav>
 
+      <button
+        class="icon-btn"
+        type="button"
+        aria-label="Paramètres"
+        :aria-pressed="currentTab === 'parametres'"
+        @click="goto('parametres')"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="18" y1="12" x2="20.5" y2="12" />
+            <line x1="16.24" y1="16.24" x2="18.01" y2="18.01" />
+            <line x1="12" y1="18" x2="12" y2="20.5" />
+            <line x1="7.76" y1="16.24" x2="5.99" y2="18.01" />
+            <line x1="6" y1="12" x2="3.5" y2="12" />
+            <line x1="7.76" y1="7.76" x2="5.99" y2="5.99" />
+            <line x1="12" y1="6" x2="12" y2="3.5" />
+            <line x1="16.24" y1="7.76" x2="18.01" y2="5.99" />
+          </g>
+        </svg>
+      </button>
+
       <div class="authbar">
         <template v-if="session">
           <button class="me" type="button" @click="goto('moi')">{{ displayName }}</button>
@@ -131,6 +155,7 @@ provide('goto', goto)
     <section class="panel" data-active role="tabpanel">
       <HomePanel v-if="currentTab === 'home'" />
       <MonProfilPanel v-else-if="currentTab === 'moi'" />
+      <SettingsPanel v-else-if="currentTab === 'parametres'" />
       <StubPanel v-else :title="currentLabel" />
     </section>
   </div>
