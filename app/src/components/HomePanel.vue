@@ -1,7 +1,7 @@
 <script setup>
 import { inject } from 'vue'
 import { PRESETS, DEFAULT_THEME, acc, bg, setTheme, resetTheme } from '../composables/useTheme'
-import { profileKey } from '../composables/useAuth'
+import { wipeProfile } from '../composables/useProfile'
 
 const goto = inject('goto')
 
@@ -17,13 +17,7 @@ function reset() {
   resetTheme()
 }
 function wipe() {
-  try {
-    localStorage.removeItem(profileKey())
-  } catch (e) {
-    /* stockage indisponible : rien à effacer */
-  }
-  // Le formulaire "Mon profil" n'est pas encore porté (Sub-spec C) — pour l'instant
-  // ceci efface bien les données stockées, sans pouvoir vider des champs qui n'existent pas ici.
+  wipeProfile()
 }
 </script>
 

@@ -3,8 +3,10 @@ import { ref, computed, provide, onMounted, onUnmounted } from 'vue'
 import { NAV, labelFor } from './nav'
 import { initTheme } from './composables/useTheme'
 import { session, currentUser, signOut } from './composables/useAuth'
+import { whoami } from './composables/useProfile'
 import AuthModal from './components/AuthModal.vue'
 import HomePanel from './components/HomePanel.vue'
+import MonProfilPanel from './components/MonProfilPanel.vue'
 import StubPanel from './components/StubPanel.vue'
 
 const currentTab = ref('home')
@@ -124,8 +126,11 @@ provide('goto', goto)
       </div>
     </div>
 
+    <div class="whoami"><b>{{ whoami.name }}</b>{{ whoami.rest }}</div>
+
     <section class="panel" data-active role="tabpanel">
       <HomePanel v-if="currentTab === 'home'" />
+      <MonProfilPanel v-else-if="currentTab === 'moi'" />
       <StubPanel v-else :title="currentLabel" />
     </section>
   </div>
