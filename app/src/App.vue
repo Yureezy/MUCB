@@ -28,6 +28,7 @@ import StubPanel from './components/StubPanel.vue'
 
 const currentTab = ref('home')
 const openMenu = ref(null)
+const menuPos = ref({ top: 0, left: 0 })
 const authModal = ref(null)
 
 const currentLabel = computed(() => labelFor(currentTab.value))
@@ -47,7 +48,16 @@ function goto(id) {
 }
 function toggleMenu(ev, groupId) {
   ev.stopPropagation()
-  openMenu.value = openMenu.value === groupId ? null : groupId
+  if (openMenu.value === groupId) {
+    openMenu.value = null
+    return
+  }
+  // nav.main scrolls horizontally (overflow-x:auto), which per the CSS spec forces
+  // overflow-y to auto too — so an absolutely-positioned dropdown inside it gets
+  // clipped/invisible. Escape that box with position:fixed at the trigger's own coords.
+  const rect = ev.currentTarget.getBoundingClientRect()
+  menuPos.value = { top: rect.bottom, left: rect.left }
+  openMenu.value = groupId
 }
 function closeMenus() {
   openMenu.value = null
@@ -114,7 +124,11 @@ provide('goto', goto)
           >
             {{ group.label }}
           </button>
-          <span class="menu" :data-open="openMenu === group.id ? '' : null">
+          <span
+            class="menu"
+            :data-open="openMenu === group.id ? '' : null"
+            :style="openMenu === group.id ? { position: 'fixed', top: menuPos.top + 'px', left: menuPos.left + 'px' } : null"
+          >
             <button
               v-for="child in group.children"
               :key="child.id"
